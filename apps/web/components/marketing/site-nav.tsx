@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { useAuth } from "@/lib/auth";
+import { isStaticDemo, staticDemoRepo } from "@/lib/static-demo";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -77,7 +78,16 @@ export function SiteNav({ dark = true }: { dark?: boolean }) {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          {user ? (
+          {isStaticDemo ? (
+            <a
+              href={staticDemoRepo}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-sm btn-primary gap-1.5"
+            >
+              GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          ) : user ? (
             <Link href="/dashboard" className="btn btn-sm btn-primary gap-1.5">
               Dashboard <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -138,7 +148,16 @@ export function SiteNav({ dark = true }: { dark?: boolean }) {
             ))}
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 pb-3">
-            {user ? (
+            {isStaticDemo ? (
+              <a
+                href={staticDemoRepo}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary col-span-2 gap-1.5"
+              >
+                View the repository <ArrowUpRight className="h-4 w-4" />
+              </a>
+            ) : user ? (
               <Link href="/dashboard" className="btn btn-primary col-span-2">
                 Open dashboard
               </Link>

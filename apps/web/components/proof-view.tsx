@@ -7,6 +7,7 @@ import { verifyMerkleProof } from "@/lib/merkle";
 import { formatMoney, formatDateTime, truncateMiddle } from "@/lib/format";
 import { CopyButton } from "@/components/copy-button";
 import { Lottie } from "@/components/lottie";
+import { assetPath } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
 
 export function ProofView({ proof }: { proof: SettlementProof }) {
@@ -22,7 +23,7 @@ export function ProofView({ proof }: { proof: SettlementProof }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-base-200 bg-base-100/60 p-3">
         <Lottie
-          src="/animations/proof-verified.lottie"
+          src={assetPath("/animations/proof-verified.lottie")}
           label="Proof verified"
           className="h-14 w-14 shrink-0"
           fallback={

@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion/reveal";
+import { assetPath } from "@/lib/base-path";
+import { isStaticDemo } from "@/lib/static-demo";
 
 const corridors = [
   {
@@ -113,9 +115,9 @@ export function Corridors() {
           loop
           playsInline
           preload="metadata"
-          poster="/video/corridors-city-poster.webp"
+          poster={assetPath("/video/corridors-city-poster.webp")}
         >
-          <source src="/video/corridors-city.mp4" type="video/mp4" />
+          <source src={assetPath("/video/corridors-city.mp4")} type="video/mp4" />
         </video>
       </motion.div>
 
@@ -164,10 +166,11 @@ export function Corridors() {
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
-              href="/dashboard/cross-border"
+              href={isStaticDemo ? "/docs" : "/dashboard/cross-border"}
               className="btn btn-primary gap-2 border-0 bg-lime-300 text-ink hover:bg-lime-200"
             >
-              Open the corridor desk <ArrowUpRight className="h-4 w-4" />
+              {isStaticDemo ? "Read the corridor docs" : "Open the corridor desk"}{" "}
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               href="/docs#fx"
@@ -278,10 +281,11 @@ export function Corridors() {
                   AD bank / licensed corridor partner
                 </div>
                 <Link
-                  href="/dashboard/cross-border"
+                  href={isStaticDemo ? "/docs" : "/dashboard/cross-border"}
                   className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-300 hover:text-emerald-200"
                 >
-                  Create payout <ArrowUpRight className="h-3 w-3" />
+                  {isStaticDemo ? "Corridor docs" : "Create payout"}{" "}
+                  <ArrowUpRight className="h-3 w-3" />
                 </Link>
               </div>
             </div>

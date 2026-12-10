@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
+import { assetPath } from "@/lib/base-path";
+import { isStaticDemo } from "@/lib/static-demo";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { DashboardPreview } from "@/components/marketing/dashboard-preview";
 import { Magnetic } from "@/components/motion/magnetic";
@@ -85,9 +87,9 @@ export function Hero() {
           loop
           playsInline
           preload="metadata"
-          poster="/video/hero-poster.webp"
+          poster={assetPath("/video/hero-poster.webp")}
         >
-          <source src="/video/hero-network.mp4" type="video/mp4" />
+          <source src={assetPath("/video/hero-network.mp4")} type="video/mp4" />
         </video>
       </motion.div>
 
@@ -107,7 +109,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-medium text-emerald-200 backdrop-blur"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 pulse-dot" />
-            Sandbox live · Bangladesh + cross-border
+            {isStaticDemo ? "GitHub Pages preview" : "Sandbox live"} · Bangladesh + cross-border
             <span className="text-emerald-200/40">·</span>
             <span className="text-emerald-100/70">v1.0</span>
           </motion.div>
@@ -136,18 +138,22 @@ export function Hero() {
           <motion.div variants={fadeUp} className="mt-7 flex flex-wrap items-center gap-3">
             <Magnetic strength={6}>
               <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }}>
-                <Link href="/register" className="btn btn-primary gap-2 px-5">
-                  Start accepting payments <ArrowRight className="h-4 w-4" />
+                <Link
+                  href={isStaticDemo ? "/checkout/demo_checkout_001" : "/register"}
+                  className="btn btn-primary gap-2 px-5"
+                >
+                  {isStaticDemo ? "Try the checkout demo" : "Start accepting payments"}{" "}
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </motion.div>
             </Magnetic>
             <Magnetic strength={6}>
               <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }}>
                 <Link
-                  href="/checkout/demo_checkout_001"
+                  href={isStaticDemo ? "/docs" : "/checkout/demo_checkout_001"}
                   className="btn btn-outline gap-2 border-white/15 bg-white/5 px-5 text-white hover:border-white/30 hover:bg-white/10"
                 >
-                  See a live checkout
+                  {isStaticDemo ? "Read the docs" : "See a live checkout"}
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </motion.div>

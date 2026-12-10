@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { isStaticDemo, staticDemoRepo } from "@/lib/static-demo";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -52,6 +53,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
       >
         <Providers>{children}</Providers>
+        {isStaticDemo ? (
+          <div className="pointer-events-none fixed inset-x-0 bottom-3 z-[60] flex justify-center px-4">
+            <div className="pointer-events-auto max-w-full rounded-full border border-amber-300/70 bg-amber-50/95 px-3.5 py-1.5 text-center text-[10px] leading-4 text-amber-900 shadow-lg backdrop-blur">
+              GitHub Pages preview ·{" "}
+              <a
+                href={staticDemoRepo}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold underline underline-offset-2"
+              >
+                run the full sandbox
+              </a>
+            </div>
+          </div>
+        ) : null}
       </body>
     </html>
   );

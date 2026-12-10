@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Briefcase, Code2, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { staticDemoRepo } from "@/lib/static-demo";
 
 const columns = [
   {
@@ -60,7 +61,7 @@ export function SiteFooter() {
             </div>
             <div className="mt-5 flex items-center gap-2">
               <a
-                href="https://github.com"
+                href={staticDemoRepo}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ghost btn-sm btn-circle text-white/60 hover:bg-white/10 hover:text-white"

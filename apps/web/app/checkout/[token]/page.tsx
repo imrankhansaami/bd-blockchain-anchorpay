@@ -24,6 +24,8 @@ import { useApi } from "@/lib/hooks";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Lottie } from "@/components/lottie";
+import { assetPath } from "@/lib/base-path";
+import { isStaticDemo, staticCheckoutSession } from "@/lib/static-demo";
 
 const methodIcons: Record<string, typeof CreditCard> = {
   card: CreditCard,
@@ -61,7 +63,10 @@ function formatExpiry(value: string): string {
 export default function CheckoutPage() {
   const params = useParams<{ token: string }>();
   const token = params.token;
-  const { data: session, error, isLoading } = useApi<CheckoutSession>(`/checkout/${token}`);
+  const { data: apiSession, error, isLoading } = useApi<CheckoutSession>(
+    isStaticDemo ? null : `/checkout/${token}`,
+  );
+  const session = isStaticDemo ? staticCheckoutSession : apiSession;
 
   const [step, setStep] = useState<"method" | "details" | "processing" | "success" | "pending" | "failed">(
     "method",
@@ -142,7 +147,7 @@ export default function CheckoutPage() {
   }, [step, result]);
 
   useEffect(() => {
-    if (step !== "pending") return;
+    if (step !== "pending" || isStaticDemo) return;
     const timer = window.setInterval(async () => {
       try {
         const status = await apiFetch<{ status: string; payment_id: string }>(
@@ -179,6 +184,21 @@ export default function CheckoutPage() {
     }
 
     setStep("processing");
+
+    if (isStaticDemo) {
+      window.setTimeout(() => {
+        setResult({
+          status: "captured",
+          payment_id: staticCheckoutSession.payment_id,
+          message: "Payment captured in the static GitHub Pages demo.",
+          redirect_url: null,
+          receipt_id: "rcpt_static_demo_001",
+        });
+        setStep("success");
+      }, 1400);
+      return;
+    }
+
     try {
       const response = await apiFetch<CheckoutResult>(`/checkout/${token}/pay`, {
         method: "POST",
@@ -202,7 +222,7 @@ export default function CheckoutPage() {
     }
   }
 
-  if (isLoading) {
+  if (!isStaticDemo && isLoading) {
     return (
       <div className="grid min-h-screen place-items-center bg-[#f3f5f1]">
         <div className="flex items-center gap-2 text-sm text-base-content/40">
@@ -251,7 +271,7 @@ export default function CheckoutPage() {
       <CheckoutFrame session={session} brand={brand}>
         <div className="rounded-3xl border border-base-300 bg-white p-7 text-center shadow-soft sm:p-10">
           <Lottie
-            src="/animations/payment-success.lottie"
+            src={assetPath("/animations/payment-success.lottie")}
             label="Payment successful"
             className="mx-auto h-20 w-20"
             fallback={
@@ -491,7 +511,7 @@ export default function CheckoutPage() {
           {step === "processing" ? (
             <div className="mt-4 flex flex-col items-center justify-center rounded-xl bg-base-100 py-8">
               <Lottie
-                src="/animations/payment-processing.lottie"
+                src={assetPath("/animations/payment-processing.lottie")}
                 label="Processing payment"
                 className="h-14 w-14"
                 fallback={<Loader2 className="h-5 w-5 animate-spin text-teal-700" />}

@@ -30,6 +30,8 @@ import { Corridors } from "@/components/marketing/corridors";
 import { Lottie } from "@/components/lottie";
 import { LazyProofLattice } from "@/components/motion/lazy-proof-lattice";
 import { SettlementFlow } from "@/components/motion/settlement-flow";
+import { assetPath } from "@/lib/base-path";
+import { isStaticDemo } from "@/lib/static-demo";
 import { Parallax, Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion/reveal";
 
 const rails = ["VISA", "Mastercard", "AMERICAN EXPRESS", "bKash", "Nagad", "Rocket", "City Bank", "IBBL"];
@@ -685,7 +687,7 @@ export default function HomePage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Lottie
-                      src="/animations/block-loading.lottie"
+                      src={assetPath("/animations/block-loading.lottie")}
                       label="Permissioned blockchain animation"
                       className="h-10 w-10 shrink-0"
                       fallback={
@@ -887,13 +889,19 @@ export default function HomePage() {
                     ))}
                   </ul>
                   <Link
-                    href={plan.name === "Enterprise" ? "mailto:hello@anchorpay.dev" : "/register"}
+                    href={
+                      plan.name === "Enterprise"
+                        ? "mailto:hello@anchorpay.dev"
+                        : isStaticDemo
+                          ? "/checkout/demo_checkout_001"
+                          : "/register"
+                    }
                     className={cn(
                       "btn mt-6",
                       plan.featured ? "btn-primary" : "btn-outline",
                     )}
                   >
-                    {plan.cta}
+                    {isStaticDemo && plan.name !== "Enterprise" ? "Try the checkout" : plan.cta}
                   </Link>
                 </div>
                 </StaggerItem>
@@ -1008,14 +1016,18 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link href="/register" className="btn border-0 bg-white text-teal-800 hover:bg-emerald-50">
-                  Create sandbox account <ArrowRight className="h-4 w-4" />
+                <Link
+                  href={isStaticDemo ? "/checkout/demo_checkout_001" : "/register"}
+                  className="btn border-0 bg-white text-teal-800 hover:bg-emerald-50"
+                >
+                  {isStaticDemo ? "Try the checkout demo" : "Create sandbox account"}{" "}
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/login"
+                  href={isStaticDemo ? "/docs" : "/login"}
                   className="btn btn-outline border-white/25 text-white hover:bg-white/10"
                 >
-                  Sign in
+                  {isStaticDemo ? "Read the docs" : "Sign in"}
                 </Link>
               </div>
             </div>
