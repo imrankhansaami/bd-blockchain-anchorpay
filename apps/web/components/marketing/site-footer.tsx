@@ -8,6 +8,8 @@ const columns = [
     title: "Product",
     links: [
       { label: "Payment gateway", href: "/#features" },
+      { label: "Payment methods", href: "/#payment-methods" },
+      { label: "EMI & Bangla QR", href: "/#payment-methods" },
       { label: "Settlements", href: "/#features" },
       { label: "Marketplace escrow", href: "/#features" },
       { label: "Cross-border payouts", href: "/#features" },

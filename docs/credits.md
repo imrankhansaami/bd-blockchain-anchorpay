@@ -30,6 +30,13 @@ used under the [Mixkit Stock Video Free License](https://mixkit.co/license/#vide
 compressed to 720p and served locally as `apps/web/public/video/corridors-city.mp4` with a local
 WebP poster.
 
+## Product research
+
+Feature concepts and Bangladesh market context were informed by the public product pages of
+[EPS](https://eps.com.bd/) and [SSLCOMMERZ](https://sslcommerz.com/) — payment methods, EMI,
+Bangla QR, payment links, invoices, plugins and industry coverage. The copy, UI and
+implementation here are original; no logos or copyrighted assets from either site are used.
+
 ## Software
 
 - Next.js, React, Tailwind CSS, DaisyUI

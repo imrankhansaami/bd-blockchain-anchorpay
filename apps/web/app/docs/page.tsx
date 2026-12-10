@@ -5,9 +5,14 @@ import {
   Braces,
   CheckCircle2,
   CreditCard,
+  FileText,
   KeyRound,
   Landmark,
+  Link2,
   LockKeyhole,
+  Plug,
+  QrCode,
+  Repeat,
   ShieldCheck,
   Webhook,
 } from "lucide-react";
@@ -21,6 +26,10 @@ const nav = [
   ["auth", "Authentication"],
   ["payments", "Payments"],
   ["checkout", "Checkout"],
+  ["channels", "Channels & EMI"],
+  ["payment-links", "Payment links"],
+  ["invoices", "Invoices"],
+  ["subscriptions", "Subscriptions"],
   ["settlements", "Settlements"],
   ["proofs", "Proofs"],
   ["escrow", "Escrow"],
@@ -28,6 +37,7 @@ const nav = [
   ["errors", "Errors"],
   ["test-data", "Test data"],
   ["sdks", "SDKs"],
+  ["plugins", "Plugins & SDKs"],
 ];
 
 export const metadata = {
@@ -406,6 +416,127 @@ function verify(rawBody, signature, secret) {
                 <Link href="/status" className="btn btn-outline btn-sm gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5" /> System status
                 </Link>
+              </div>
+            </section>
+
+            <section id="channels" className="scroll-mt-24">
+              <div className="flex items-center gap-2">
+                <CreditCard className="h-4 w-4 text-teal-700" />
+                <h2 className="text-lg font-semibold tracking-tight">Channels & EMI</h2>
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-base-content/60">
+                The production connector model covers 33+ channels: cards, 10 mobile banking
+                brands, 10 internet banking brands, 4 wallets, EMI from 30+ banks and Bangla QR.
+                The sandbox exposes card, MFS, bank and QR flows; EMI is a front-end preview until
+                bank acquiring is connected.
+              </p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {[
+                  [CreditCard, "Cards", "Visa, Mastercard, Amex, UnionPay, Diners, Nexus, Q-Cash"],
+                  [QrCode, "Bangla QR", "One QR for cards, MFS and internet banking at the counter or on delivery"],
+                  [Landmark, "Bank & MFS", "bKash, Nagad, Rocket, Upay, Tap, Pathao Pay and 10+ banks"],
+                  [Repeat, "EMI", "3–24 month plans from 30+ banks; final plan set by the issuing bank"],
+                ].map(([Icon, title, body]) => {
+                  const IconComponent = Icon as typeof CreditCard;
+                  return (
+                    <div key={String(title)} className="rounded-xl border border-base-300 bg-base-100 p-4">
+                      <IconComponent className="h-4 w-4 text-teal-700" />
+                      <p className="mt-2 text-[11px] font-semibold">{String(title)}</p>
+                      <p className="mt-1 text-[10px] leading-5 text-base-content/45">{String(body)}</p>
+                    </div>
+                  );
+                })}
+              </div>
+              <Link href="/#payment-methods" className="mt-3 inline-flex items-center gap-1 text-[10.5px] font-medium text-teal-700">
+                Explore methods and the EMI calculator <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            </section>
+
+            <section id="payment-links" className="scroll-mt-24">
+              <div className="flex items-center gap-2">
+                <Link2 className="h-4 w-4 text-teal-700" />
+                <h2 className="text-lg font-semibold tracking-tight">Payment links</h2>
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-base-content/60">
+                Create a link from the dashboard, share it over WhatsApp, SMS, email or a chat bot,
+                and let the customer choose a method. Fixed amount or pay-what-you-want, with
+                multi-currency and payment notifications.
+              </p>
+              <ul className="mt-3 grid gap-2 text-[11px] text-base-content/55 sm:grid-cols-3">
+                {["No-code collection", "Fixed or customer-entered amount", "Track every link in one place"].map((item) => (
+                  <li key={item} className="flex items-start gap-1.5">
+                    <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section id="invoices" className="scroll-mt-24">
+              <div className="flex items-center gap-2">
+                <FileText className="h-4 w-4 text-teal-700" />
+                <h2 className="text-lg font-semibold tracking-tight">Invoices</h2>
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-base-content/60">
+                Send a branded invoice by email or SMS with a hosted checkout link. Accept partial
+                payments, tips and reminders, and keep the billing history alongside the payment
+                timeline.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link href="/invoice/demo" className="btn btn-primary btn-sm gap-1.5">
+                  Open the invoice demo <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-base-300 bg-base-100 px-3 py-1.5 text-[10px] text-base-content/45">
+                  <CheckCircle2 className="h-3 w-3 text-emerald-600" /> Partial payments · tips · reminders
+                </span>
+              </div>
+            </section>
+
+            <section id="subscriptions" className="scroll-mt-24">
+              <div className="flex items-center gap-2">
+                <Repeat className="h-4 w-4 text-teal-700" />
+                <h2 className="text-lg font-semibold tracking-tight">Subscriptions</h2>
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-base-content/60">
+                Recurring billing for SaaS, gyms, schools and membership businesses. Tokenized
+                cards, scheduled charges and retry rules are partner-dependent; the ledger records
+                each attempt and the settlement batch includes the captured cycle.
+              </p>
+              <div className="mt-3 grid gap-2 text-[11px] text-base-content/55 sm:grid-cols-3">
+                {["Tokenized cards", "Scheduled charges", "Dunning & retries"].map((item) => (
+                  <span key={item} className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3 w-3 text-emerald-600" /> {item}
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            <section id="plugins" className="scroll-mt-24">
+              <div className="flex items-center gap-2">
+                <Plug className="h-4 w-4 text-teal-700" />
+                <h2 className="text-lg font-semibold tracking-tight">Plugins & SDKs</h2>
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-base-content/60">
+                Reference adapters and SDKs keep the integration surface small: one REST contract,
+                one idempotency model and one signed-webhook format across platforms.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {[
+                  "WordPress / WooCommerce",
+                  "Shopify",
+                  "Magento",
+                  "OpenCart",
+                  "PrestaShop",
+                  "Odoo",
+                  "Android SDK",
+                  "iOS SDK",
+                  "React Native",
+                  "REST API",
+                ].map((item) => (
+                  <span key={item} className="rounded-lg border border-base-300 bg-base-100 px-2.5 py-1.5 text-[10px] font-medium text-base-content/55">
+                    {item}
+                  </span>
+                ))}
               </div>
             </section>
 

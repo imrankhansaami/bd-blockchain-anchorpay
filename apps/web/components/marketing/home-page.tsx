@@ -27,6 +27,7 @@ import { SiteFooter } from "@/components/marketing/site-footer";
 import { Hero } from "@/components/marketing/hero";
 import { CodeTabs } from "@/components/marketing/code-tabs";
 import { Corridors } from "@/components/marketing/corridors";
+import { PaymentMethods } from "@/components/marketing/payment-methods";
 import { Lottie } from "@/components/lottie";
 import { AmbientVideo } from "@/components/motion/ambient-video";
 import { LazyProofLattice } from "@/components/motion/lazy-proof-lattice";
@@ -493,6 +494,8 @@ export function HomePage({ locale = "en" }: { locale?: "en" | "bn" }) {
           </div>
         </section>
 
+        <PaymentMethods />
+
         {/* How it works */}
         <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
@@ -953,6 +956,8 @@ export function HomePage({ locale = "en" }: { locale?: "en" | "bn" }) {
                   [Landmark, "Trust ledger", "Double-entry books reconcile to bank payouts."],
                   [LockKeyhole, "Role-based access", "Merchant, ops, auditor and admin separation."],
                   [Boxes, "Partner-ready", "PSO, bank and MFS adapters behind stable interfaces."],
+                  [Fingerprint, "Tokenization", "Saved cards are replaced with tokens; the PAN stays out of merchant systems."],
+                  [FileCheck2, "ISO 27001-ready controls", "Access, change and incident controls designed for an ISO-aligned operator."],
                 ].map(([Icon, title, body]) => {
                   const IconComponent = Icon as typeof ShieldCheck;
                   return (
@@ -967,6 +972,52 @@ export function HomePage({ locale = "en" }: { locale?: "en" | "bn" }) {
                     </StaggerItem>
                   );
                 })}
+              </Stagger>
+            </div>
+          </div>
+        </section>
+
+        {/* Industry solutions */}
+        <section id="solutions" className="border-t border-base-300 bg-base-200">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+              <Reveal>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">
+                  Solutions
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold leading-[1.08] tracking-[-0.03em]">
+                  Built for the businesses Bangladesh runs on.
+                </h2>
+                <p className="mt-4 max-w-md text-sm leading-7 text-base-content/60">
+                  The same checkout, invoice and settlement primitives fit a marketplace, a
+                  hospital, a school or a retail chain. Configure the flow; don&apos;t rebuild the
+                  payment stack.
+                </p>
+                <Link href="/docs#channels" className="btn btn-outline btn-sm mt-5 gap-1.5">
+                  See channel support <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </Reveal>
+              <Stagger className="flex flex-wrap gap-2">
+                {[
+                  "E-commerce",
+                  "F-commerce",
+                  "Education",
+                  "Healthcare",
+                  "Restaurant",
+                  "Retail",
+                  "NGO",
+                  "RMG",
+                  "FMCG",
+                  "Logistics",
+                  "Fintech",
+                  "Subscriptions",
+                ].map((industry) => (
+                  <StaggerItem key={industry}>
+                    <span className="inline-flex rounded-xl border border-base-300 bg-base-100 px-3.5 py-2 text-[11px] font-medium text-base-content/60 transition hover:-translate-y-0.5 hover:border-teal-700/25 hover:text-base-content">
+                      {industry}
+                    </span>
+                  </StaggerItem>
+                ))}
               </Stagger>
             </div>
           </div>

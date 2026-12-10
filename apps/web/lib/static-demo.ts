@@ -55,6 +55,12 @@ export const staticCheckoutSession: CheckoutSession = {
       channel: "bank",
       description: "City Bank · sandbox",
     },
+    {
+      id: "qr",
+      label: "Bangla QR",
+      channel: "qr",
+      description: "Scan with any Bangla QR app",
+    },
   ],
   expires_at: "2030-01-01T00:00:00Z",
   customer_name: "Ayesha Rahman",

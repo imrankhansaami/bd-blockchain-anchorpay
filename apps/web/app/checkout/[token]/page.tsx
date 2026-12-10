@@ -13,11 +13,13 @@ import {
   CreditCard,
   Loader2,
   LockKeyhole,
+  QrCode,
   RefreshCw,
   ShieldCheck,
   Smartphone,
   Wallet,
 } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import type { CheckoutResult, CheckoutSession } from "@/lib/types";
 import { apiFetch, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
@@ -35,6 +37,7 @@ const methodIcons: Record<string, typeof CreditCard> = {
   mfs_rocket: Smartphone,
   bank: Banknote,
   wallet: Wallet,
+  qr: QrCode,
 };
 
 const methodColors: Record<string, string> = {
@@ -45,6 +48,7 @@ const methodColors: Record<string, string> = {
   mfs_rocket: "bg-purple-50 text-purple-700",
   bank: "bg-teal-50 text-teal-700",
   wallet: "bg-emerald-50 text-emerald-700",
+  qr: "bg-emerald-50 text-emerald-700",
 };
 
 const banks = ["City Bank", "Islami Bank", "Southeast Bank", "Meghna Bank"];
@@ -81,6 +85,7 @@ export default function CheckoutPage() {
   const [result, setResult] = useState<CheckoutResult | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
+  const [emiTenure, setEmiTenure] = useState(6);
 
   const selectedMethod = useMemo(
     () => session?.methods.find((item) => item.id === method) ?? session?.methods[0],
@@ -583,6 +588,35 @@ export default function CheckoutPage() {
                 <ShieldCheck className="h-3 w-3 text-emerald-600" />
                 Sandbox: use 4242 4242 4242 4242. 4000 0000 0000 0002 declines.
               </div>
+              {isStaticDemo ? (
+                <div className="rounded-xl border border-teal-700/20 bg-teal-50/60 p-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[10px] font-semibold text-teal-800">EMI preview · sandbox</p>
+                    <span className="text-[9px] text-teal-700/60">30+ banks</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {[3, 6, 9, 12].map((months) => (
+                      <button
+                        key={months}
+                        type="button"
+                        onClick={() => setEmiTenure(months)}
+                        className={cn(
+                          "rounded-lg border px-2.5 py-1.5 text-[9px] font-medium transition",
+                          emiTenure === months
+                            ? "border-teal-700 bg-teal-700 text-white"
+                            : "border-teal-700/20 bg-white text-teal-800 hover:border-teal-700/40",
+                        )}
+                      >
+                        {months} months
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-[10px] text-teal-900/60">
+                    ৳{Math.round(session.amount_minor / 100 / emiTenure).toLocaleString("en-US")} / month
+                    · final plan set by the issuing bank.
+                  </p>
+                </div>
+              ) : null}
             </div>
           ) : null}
 
@@ -628,6 +662,28 @@ export default function CheckoutPage() {
                 You will be redirected to the bank&apos;s internet banking login in production.
                 This sandbox approves immediately.
               </div>
+            </div>
+          ) : null}
+
+          {(step === "details" || step === "processing") && method === "qr" ? (
+            <div className="mt-4 rounded-xl border border-base-200 bg-base-100 p-4 text-center">
+              <div className="mx-auto w-fit rounded-xl bg-white p-3 shadow-sm">
+                <QRCodeSVG
+                  value="https://imrankhansaami.github.io/bd-blockchain-anchorpay/checkout/demo_checkout_001/"
+                  size={150}
+                  level="M"
+                  bgColor="#ffffff"
+                  fgColor="#0b1220"
+                />
+              </div>
+              <p className="mt-3 text-[11px] font-semibold">Scan with any Bangla QR-enabled app</p>
+              <p className="mx-auto mt-1 max-w-xs text-[10px] leading-5 text-base-content/45">
+                Scan the QR, enter the amount and authorise with your PIN. This sandbox QR points
+                to the demo checkout.
+              </p>
+              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] text-emerald-700">
+                <ShieldCheck className="h-3 w-3" /> Demo QR · no real money
+              </p>
             </div>
           ) : null}
 

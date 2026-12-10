@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="anchor-dark"] *));
+
 @plugin "daisyui" {
   themes: anchor --default;
 }

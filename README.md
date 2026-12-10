@@ -27,7 +27,8 @@ the FastAPI + Postgres backend, so the merchant dashboard, admin console and pro
 the full stack. Run it locally with Docker Compose or the commands below.
 
 The static preview is deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
-on every push to `main`.
+on every push to `main`. It includes a channel explorer with cards, MFS, banks, wallets, an EMI
+calculator, Bangla QR, a demo invoice, industry solutions and plugin/SDK content.
 
 ### Languages & themes
 
@@ -105,8 +106,12 @@ The full competitive analysis of EPS and the Bangladesh market is in
 ## Features
 
 ### Merchant
-- Hosted checkout with card, bKash, Nagad, Rocket and internet banking (sandbox adapters)
+- Hosted checkout with card, bKash, Nagad, Rocket, internet banking and Bangla QR (sandbox adapters)
+- 33+ channel connector model: cards, 10 MFS, 10 banks and 4 wallets
+- EMI calculator and sandbox EMI preview for 30+ bank card plans
 - Payment links with QR code and WhatsApp sharing
+- Invoice demo with hosted checkout, partial payments, tips and print/save-PDF
+- Subscription-ready content: tokenized cards, scheduled charges and retries
 - Refunds (full/partial) with proportional fee reversal
 - Customer records, risk flags and full payment timeline
 - Settlement batches with Merkle proofs and bank payout references
@@ -120,6 +125,8 @@ The full competitive analysis of EPS and the Bangladesh market is in
 - HMAC-SHA256 signed webhooks with retries, delivery logs and replay
 - Sandbox test cards and simulated pending/declined states
 - TypeScript SDK and Python SDK
+- Plugin/SDK surface for WordPress/WooCommerce, Shopify, Magento, OpenCart, PrestaShop,
+  Odoo, Android, iOS and React Native
 - OpenAPI docs at `/docs` on the API and a product docs page at `/docs` on the web
 
 ### Operations

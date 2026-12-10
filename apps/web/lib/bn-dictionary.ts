@@ -184,6 +184,90 @@ export const bnDictionary: Record<string, string> = {
   "Payment events, webhook deliveries, audit logs and settlement proofs share one timeline. Every state change has an actor and a timestamp.":
     "পেমেন্ট ইভেন্ট, ওয়েবহুক ডেলিভারি, অডিট লগ ও সেটেলমেন্ট প্রুফ একই টাইমলাইনে। প্রতিটি স্টেট পরিবর্তনের আছে অ্যাক্টর ও টাইমস্ট্যাম্প।",
 
+  // Payment methods, EMI and QR
+  "Payment methods": "পেমেন্ট মেথড",
+  "EMI & Bangla QR": "EMI ও বাংলা QR",
+  "All the ways Bangladesh pays. One integration.": "বাংলাদেশ যেভাবে পেমেন্ট করে, সব এক ইন্টিগ্রেশনে।",
+  "Cards, mobile banking, internet banking, wallets, EMI and Bangla QR. One checkout, one ledger, one settlement file — instead of six vendor contracts.":
+    "কার্ড, মোবাইল ব্যাংকিং, ইন্টারনেট ব্যাংকিং, ওয়ালেট, EMI ও বাংলা QR। এক চেকআউট, এক লেজার, এক সেটেলমেন্ট ফাইল—ছয়টি ভেন্ডর চুক্তির বদলে।",
+  "33+ channels": "৩৩+ চ্যানেল",
+  "10 MFS": "১০ MFS",
+  "10 banks": "১০ ব্যাংক",
+  "30+ EMI banks": "৩০+ EMI ব্যাংক",
+  Cards: "কার্ড",
+  "Mobile banking": "মোবাইল ব্যাংকিং",
+  "Internet banking": "ইন্টারনেট ব্যাংকিং",
+  Wallets: "ওয়ালেট",
+  "Bangla QR": "বাংলা QR",
+  "Local and international cards through one hosted checkout. 3-D Secure and tokenization-ready.":
+    "এক হোস্টেড চেকআউটে লোকাল ও ইন্টারন্যাশনাল কার্ড। 3-D Secure ও টোকেনাইজেশন-রেডি।",
+  "Bangladesh's wallets in one integration, with the same capture, refund and settlement flow.":
+    "বাংলাদেশের ওয়ালেটগুলো এক ইন্টিগ্রেশনে—একই ক্যাপচার, রিফান্ড ও সেটেলমেন্ট ফ্লোতে।",
+  "Bank redirects, verified callbacks and a consistent ledger entry for every payment.":
+    "ব্যাংক রিডাইরেক্ট, ভেরিফায়েড কলব্যাক এবং প্রতিটি পেমেন্টের জন্য একই লেজার এন্ট্রি।",
+  "Digital wallet rails for campaigns, disbursements and consumer checkout.":
+    "ক্যাম্পেইন, ডিসবার্সমেন্ট ও কনজিউমার চেকআউটের জন্য ডিজিটাল ওয়ালেট রেল।",
+  "Offer card EMI from 30+ banks without separate bank integrations or paper forms.":
+    "আলাদা ব্যাংক ইন্টিগ্রেশন বা কাগজের ফর্ম ছাড়াই ৩০+ ব্যাংকের কার্ড EMI।",
+  "One QR for cards, MFS and internet banking — at the counter, on an invoice, or on delivery.":
+    "কার্ড, MFS ও ইন্টারনেট ব্যাংকিংয়ের জন্য এক QR—কাউন্টারে, ইনভয়েসে বা ডেলিভারিতে।",
+  "EMI calculator": "EMI ক্যালকুলেটর",
+  Illustrative: "উদাহরণমূলক",
+  months: "মাস",
+  "3 months": "৩ মাস",
+  "6 months": "৬ মাস",
+  "9 months": "৯ মাস",
+  "12 months": "১২ মাস",
+  "18 months": "১৮ মাস",
+  "24 months": "২৪ মাস",
+  "Estimated monthly": "আনুমানিক মাসিক",
+  "Before bank interest. Final plan is set by the issuing bank.":
+    "ব্যাংক সুদের আগে। চূড়ান্ত প্ল্যান নির্ধারণ করে ইস্যুয়িং ব্যাংক।",
+  "Scan with any Bangla QR app": "যেকোনো বাংলা QR অ্যাপ দিয়ে স্ক্যান করুন",
+  "Customer scans the merchant QR": "গ্রাহক মার্চেন্ট QR স্ক্যান করেন",
+  "Enters the amount and authorises with PIN/OTP": "পরিমাণ লিখে PIN/OTP দিয়ে অনুমোদন করেন",
+  "Merchant receives the payment in the bank account": "মার্চেন্টের ব্যাংক অ্যাকাউন্টে পেমেন্ট পৌঁছায়",
+  "Open the QR checkout demo": "QR চেকআউট ডেমো খুলুন",
+  "One integration": "এক ইন্টিগ্রেশন",
+  "Add a channel without another contract.": "আরেকটি চুক্তি ছাড়াই নতুন চ্যানেল যোগ করুন।",
+  "The checkout API stays the same when you add a rail. The ledger posts the same double-entry journal. The settlement batch still anchors one proof.":
+    "নতুন রেল যোগ করলেও চেকআউট API একই থাকে। লেজার একই ডাবল-এন্ট্রি জার্নাল পোস্ট করে। সেটেলমেন্ট ব্যাচ এখনও একটি প্রুফ অ্যাংকর করে।",
+  "payment channels": "পেমেন্ট চ্যানেল",
+  "mobile banking brands": "মোবাইল ব্যাংকিং ব্র্যান্ড",
+  "EMI banks": "EMI ব্যাংক",
+  "settlement ledger": "সেটেলমেন্ট লেজার",
+  "Checkout API": "চেকআউট API",
+  "Payment links": "পেমেন্ট লিংক",
+  "Create a link, share it, get paid. Fixed or customer-entered amount, multi-currency and instant notifications.":
+    "লিংক তৈরি করুন, শেয়ার করুন, পেমেন্ট নিন। ফিক্সড বা গ্রাহক-নির্ধারিত অ্যামাউন্ট, মাল্টি-কারেন্সি ও ইনস্ট্যান্ট নোটিফিকেশন।",
+  Invoices: "ইনভয়েস",
+  "Send an invoice by email or SMS, accept partial payments and tips, and track reminders from one dashboard.":
+    "ইমেইল বা SMS-এ ইনভয়েস পাঠান, আংশিক পেমেন্ট ও টিপ নিন, এক ড্যাশবোর্ড থেকে রিমাইন্ডার ট্র্যাক করুন।",
+  Subscriptions: "সাবস্ক্রিপশন",
+  "Tokenized cards and scheduled charges for SaaS, gyms, schools and recurring services.":
+    "SaaS, জিম, স্কুল ও রিকারিং সার্ভিসের জন্য টোকেনাইজড কার্ড ও শিডিউলড চার্জ।",
+  "Learn more": "আরও জানুন",
+  "Channel counts describe the production connector model. Sandbox availability depends on partner enablement; EMI and international acquiring require bank/PSP approval.":
+    "চ্যানেল সংখ্যা প্রোডাকশন কানেক্টর মডেলের জন্য। স্যান্ডবক্সে প্রাপ্যতা পার্টনার এনাবলমেন্টের ওপর নির্ভর করে; EMI ও ইন্টারন্যাশনাল অ্যাকোয়ারিংয়ের জন্য ব্যাংক/PSP অনুমোদন প্রয়োজন।",
+
+  // Industry solutions
+  Solutions: "সমাধান",
+  "Built for the businesses Bangladesh runs on.": "বাংলাদেশ যে ব্যবসাগুলোর ওপর চলে, তাদের জন্যই তৈরি।",
+  "The same checkout, invoice and settlement primitives fit a marketplace, a hospital, a school or a retail chain. Configure the flow; don't rebuild the payment stack.":
+    "একই চেকআউট, ইনভয়েস ও সেটেলমেন্ট প্রিমিটিভ কাজ করে মার্কেটপ্লেস, হাসপাতাল, স্কুল বা রিটেইল চেইনে। ফ্লো কনফিগার করুন; পেমেন্ট স্ট্যাক নতুন করে বানাবেন না।",
+  "See channel support": "চ্যানেল সাপোর্ট দেখুন",
+  "E-commerce": "ই-কমার্স",
+  "F-commerce": "এফ-কমার্স",
+  Education: "শিক্ষা",
+  Healthcare: "স্বাস্থ্যসেবা",
+  Restaurant: "রেস্টুরেন্ট",
+  Retail: "রিটেইল",
+  NGO: "এনজিও",
+  RMG: "আরএমজি",
+  FMCG: "এফএমসিজি",
+  Logistics: "লজিস্টিকস",
+  Fintech: "ফিনটেক",
+
   // How it works
   "Three steps from order to proof.": "অর্ডার থেকে প্রুফ—তিন ধাপ।",
   "Integrate once. The checkout handles the customer, the ledger handles the money, and the chain anchors the proof.":
@@ -350,6 +434,12 @@ export const bnDictionary: Record<string, string> = {
   "Double-entry books reconcile to bank payouts.": "ডাবল-এন্ট্রি হিসাব ব্যাংক পেআউটের সঙ্গে মেলে।",
   "Role-based access": "রোল-ভিত্তিক অ্যাক্সেস",
   "Merchant, ops, auditor and admin separation.": "মার্চেন্ট, অপস, অডিটর ও অ্যাডমিন আলাদা।",
+  Tokenization: "টোকেনাইজেশন",
+  "Saved cards are replaced with tokens; the PAN stays out of merchant systems.":
+    "সেভ করা কার্ড টোকেনে বদলে যায়; PAN মার্চেন্ট সিস্টেমের বাইরে থাকে।",
+  "ISO 27001-ready controls": "ISO 27001-রেডি কন্ট্রোল",
+  "Access, change and incident controls designed for an ISO-aligned operator.":
+    "ISO-অ্যালাইনড অপারেটরের জন্য ডিজাইন করা অ্যাক্সেস, চেঞ্জ ও ইনসিডেন্ট কন্ট্রোল।",
   "Partner-ready": "পার্টনার-রেডি",
   "PSO, bank and MFS adapters behind stable interfaces.": "স্টেবল ইন্টারফেসের পেছনে PSO, ব্যাংক ও MFS অ্যাডাপ্টার।",
 
