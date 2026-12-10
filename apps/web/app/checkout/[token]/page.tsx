@@ -23,6 +23,7 @@ import { apiFetch, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Lottie } from "@/components/lottie";
 
 const methodIcons: Record<string, typeof CreditCard> = {
   card: CreditCard,
@@ -210,9 +211,16 @@ export default function CheckoutPage() {
     return (
       <CheckoutFrame session={session} brand={brand}>
         <div className="rounded-3xl border border-base-300 bg-white p-7 text-center shadow-soft sm:p-10">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-emerald-600">
-            <CheckCircle2 className="h-8 w-8" />
-          </div>
+          <Lottie
+            src="/animations/payment-success.lottie"
+            label="Payment successful"
+            className="mx-auto h-20 w-20"
+            fallback={
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+                <CheckCircle2 className="h-8 w-8" />
+              </div>
+            }
+          />
           <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-700">
             Payment received
           </p>
@@ -442,9 +450,14 @@ export default function CheckoutPage() {
           ) : null}
 
           {step === "processing" ? (
-            <div className="mt-4 flex flex-col items-center justify-center rounded-xl bg-base-100 py-10">
-              <Loader2 className="h-5 w-5 animate-spin text-teal-700" />
-              <p className="mt-2 text-xs font-medium">Contacting the issuer…</p>
+            <div className="mt-4 flex flex-col items-center justify-center rounded-xl bg-base-100 py-8">
+              <Lottie
+                src="/animations/payment-processing.lottie"
+                label="Processing payment"
+                className="h-14 w-14"
+                fallback={<Loader2 className="h-5 w-5 animate-spin text-teal-700" />}
+              />
+              <p className="mt-1 text-xs font-medium">Contacting the issuer…</p>
               <p className="mt-0.5 text-[10px] text-base-content/35">Do not close this page.</p>
             </div>
           ) : null}

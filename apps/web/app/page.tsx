@@ -26,6 +26,7 @@ import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { DashboardPreview } from "@/components/marketing/dashboard-preview";
 import { CodeTabs } from "@/components/marketing/code-tabs";
+import { Lottie } from "@/components/lottie";
 
 const rails = ["VISA", "Mastercard", "AMERICAN EXPRESS", "bKash", "Nagad", "Rocket", "City Bank", "IBBL"];
 
@@ -683,7 +684,7 @@ export default function HomePage() {
         </section>
 
         {/* Proof section */}
-        <section className="relative overflow-hidden bg-ink text-white">
+        <section id="proof" className="relative overflow-hidden bg-ink text-white">
           <div className="absolute inset-0 bg-grid-dark opacity-50" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(16,185,129,0.16),transparent_60%)]" />
           <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
@@ -731,9 +732,16 @@ export default function HomePage() {
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-400/15 text-emerald-300">
-                      <ShieldCheck className="h-4 w-4" />
-                    </span>
+                    <Lottie
+                      src="/animations/block-loading.lottie"
+                      label="Permissioned blockchain animation"
+                      className="h-10 w-10 shrink-0"
+                      fallback={
+                        <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-400/15 text-emerald-300">
+                          <ShieldCheck className="h-4 w-4" />
+                        </span>
+                      }
+                    />
                     <div>
                       <p className="text-[11px] font-semibold text-white">Settlement batch</p>
                       <p className="mono text-[9px] text-white/35">batch_2026_12_09</p>

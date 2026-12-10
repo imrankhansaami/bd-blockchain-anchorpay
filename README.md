@@ -364,6 +364,12 @@ Current status:
 
 ---
 
+## Motion & credits
+
+The site uses free Lottie animations from [LottieFiles](https://lottiefiles.com) under the Lottie
+Simple License: payment success, processing, security shield and blockchain loading. Files are
+stored locally in `apps/web/public/animations`; see [`docs/credits.md`](docs/credits.md).
+
 ## License
 
 MIT for the code in this repository. The BD Blockchain AnchorPay name and brand are illustrative.

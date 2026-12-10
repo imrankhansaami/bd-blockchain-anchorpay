@@ -6,6 +6,7 @@ import type { SettlementProof } from "@/lib/types";
 import { verifyMerkleProof } from "@/lib/merkle";
 import { formatMoney, formatDateTime, truncateMiddle } from "@/lib/format";
 import { CopyButton } from "@/components/copy-button";
+import { Lottie } from "@/components/lottie";
 import { cn } from "@/lib/utils";
 
 export function ProofView({ proof }: { proof: SettlementProof }) {
@@ -19,38 +20,50 @@ export function ProofView({ proof }: { proof: SettlementProof }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <span
-          className={cn(
-            "badge badge-sm gap-1.5 border-0",
-            browserVerified ? "badge-success" : "badge-error",
-          )}
-        >
-          {browserVerified ? <Check className="h-3 w-3" /> : <CircleAlert className="h-3 w-3" />}
-          {browserVerified ? "Verified in your browser" : "Proof mismatch"}
-        </span>
-        <span
-          className={cn(
-            "badge badge-sm gap-1.5 border-0",
-            onChain === "verified"
-              ? "badge-success"
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-base-200 bg-base-100/60 p-3">
+        <Lottie
+          src="/animations/proof-verified.lottie"
+          label="Proof verified"
+          className="h-14 w-14 shrink-0"
+          fallback={
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+              <ShieldCheck className="h-6 w-6" />
+            </span>
+          }
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={cn(
+              "badge badge-sm gap-1.5 border-0",
+              browserVerified ? "badge-success" : "badge-error",
+            )}
+          >
+            {browserVerified ? <Check className="h-3 w-3" /> : <CircleAlert className="h-3 w-3" />}
+            {browserVerified ? "Verified in your browser" : "Proof mismatch"}
+          </span>
+          <span
+            className={cn(
+              "badge badge-sm gap-1.5 border-0",
+              onChain === "verified"
+                ? "badge-success"
+                : onChain === "failed"
+                  ? "badge-error"
+                  : "badge-ghost",
+            )}
+          >
+            <ShieldCheck className="h-3 w-3" />
+            {onChain === "verified"
+              ? "On-chain verified"
               : onChain === "failed"
-                ? "badge-error"
-                : "badge-ghost",
-          )}
-        >
-          <ShieldCheck className="h-3 w-3" />
-          {onChain === "verified"
-            ? "On-chain verified"
-            : onChain === "failed"
-              ? "On-chain mismatch"
-              : proof.chain_mode === "simulated"
-                ? "Simulated anchor"
-                : "On-chain check unavailable"}
-        </span>
-        <span className="badge badge-ghost badge-sm border-0">
-          {proof.chain_mode === "rpc" ? "Permissioned chain" : "Simulated"}
-        </span>
+                ? "On-chain mismatch"
+                : proof.chain_mode === "simulated"
+                  ? "Simulated anchor"
+                  : "On-chain check unavailable"}
+          </span>
+          <span className="badge badge-ghost badge-sm border-0">
+            {proof.chain_mode === "rpc" ? "Permissioned chain" : "Simulated"}
+          </span>
+        </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">

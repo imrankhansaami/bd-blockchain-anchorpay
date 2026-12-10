@@ -112,7 +112,16 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © 2026 BD Blockchain AnchorPay. A reference implementation, not a licensed payment
-            service.
+            service. Motion by{" "}
+            <a
+              href="https://lottiefiles.com"
+              target="_blank"
+              rel="noreferrer"
+              className="text-white/55 underline-offset-2 hover:text-white hover:underline"
+            >
+              LottieFiles
+            </a>
+            .
           </p>
           <p className="max-w-xl">
             Live payment services require a Bangladesh Bank licence or licensed partner, bank/MFS

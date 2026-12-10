@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@lottiefiles/dotlottie-react": "^0.22.3",
     "clsx": "2.1.1",
     "date-fns": "4.4.0",
     "ethers": "6.17.0",
