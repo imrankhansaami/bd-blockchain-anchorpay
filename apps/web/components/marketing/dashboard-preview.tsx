@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, createDrawable } from "animejs";
-import { useReducedMotion } from "motion/react";
+import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -42,7 +42,7 @@ const rows = [
 
 export function DashboardPreview() {
   const chartPathRef = useRef<SVGPathElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   useEffect(() => {
     if (!chartPathRef.current || reduce) return;

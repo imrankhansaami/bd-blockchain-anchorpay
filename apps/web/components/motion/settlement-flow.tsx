@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { animate, createDrawable } from "animejs";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
+import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
 import { CreditCard, Landmark, Layers3, ShieldCheck, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +39,7 @@ export function SettlementFlow() {
   const pathRef = useRef<SVGPathElement>(null);
   const packetRefs = useRef<Array<HTMLDivElement | null>>([]);
   const inView = useInView(rootRef, { once: true, margin: "-100px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   useEffect(() => {
     if (!inView || reduce) return;

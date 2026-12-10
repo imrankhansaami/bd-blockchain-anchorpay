@@ -1,20 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
 
 /**
  * Reduced-motion preference that stays false during server rendering and the
- * first client render, then settles to the real preference. This keeps markup
- * identical through hydration while still honouring the user's setting.
+ * first client render, then settles to the real preference after mount. This
+ * keeps markup identical through hydration while still honouring the setting.
  */
 export function useSafeReducedMotion() {
-  const reduce = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
+  const [reduce, setReduce] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduce(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
 
-  return mounted ? Boolean(reduce) : false;
+  return reduce;
 }

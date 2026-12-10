@@ -139,11 +139,11 @@ export default function ProofLattice({ className }: { className?: string }) {
     let frame = 0;
     let running = true;
     let visible = true;
-    const clock = new THREE.Clock();
+    const startedAt = performance.now();
 
     const render = () => {
       if (!running || !visible) return;
-      const time = clock.getElapsedTime();
+      const time = (performance.now() - startedAt) / 1000;
       group.rotation.y = time * 0.08 + pointer.x * 0.18;
       group.rotation.x = Math.sin(time * 0.16) * 0.08 + pointer.y * 0.12;
       core.rotation.y = -time * 0.1;
