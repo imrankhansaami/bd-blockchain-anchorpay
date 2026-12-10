@@ -43,8 +43,9 @@ class Settings(BaseSettings):
     @field_validator("database_url", mode="before")
     @classmethod
     def normalize_database_url(cls, value: str) -> str:
-        # Render/Heroku hand out postgres:// or postgresql:// URLs. SQLAlchemy
-        # would default to psycopg2, while this project installs psycopg 3.
+        # Managed Postgres providers hand out postgres:// or postgresql://
+        # URLs. SQLAlchemy would default to psycopg2, while this project
+        # installs psycopg 3.
         if isinstance(value, str):
             if value.startswith("postgres://"):
                 return "postgresql+psycopg://" + value.removeprefix("postgres://")

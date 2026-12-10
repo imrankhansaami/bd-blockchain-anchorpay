@@ -2,6 +2,8 @@
 
 **Payments you can verify.**
 
+[![Live preview](https://img.shields.io/badge/live_preview-GitHub_Pages-0f766e)](https://imrankhansaami.github.io/bd-blockchain-anchorpay/)
+
 ![BD Blockchain AnchorPay home](docs/screenshots/home.png)
 
 BD Blockchain AnchorPay is a production-grade reference implementation of a merchant payment
