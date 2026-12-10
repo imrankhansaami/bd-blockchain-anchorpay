@@ -23,13 +23,24 @@ The hero loop is **“Futuristic Network of Glowing Connections”** by Nicola N
 used under the [Pexels license](https://www.pexels.com/license/). It is compressed to 720p and
 served locally as `apps/web/public/video/hero-network.mp4`; the poster is a local WebP frame.
 
+The cross-border corridor section uses **“Aerial view of the glass corporate buildings of a big
+city at night”** by Ruben Velasco on
+[Mixkit](https://mixkit.co/free-stock-video/aerial-view-of-the-glass-corporate-buildings-of-a-big-49845/),
+used under the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). It is
+compressed to 720p and served locally as `apps/web/public/video/corridors-city.mp4` with a local
+WebP poster.
+
 ## Software
 
 - Next.js, React, Tailwind CSS, DaisyUI
 - FastAPI, SQLAlchemy, Pydantic
 - Hardhat, OpenZeppelin Contracts, ethers
 - Recharts, Lucide
-- `@lottiefiles/dotlottie-react` for playback
+- `@lottiefiles/dotlottie-react` for Lottie playback
+- `motion` for scroll, reveal and spring interactions
+- `animejs` for the settlement pipeline and dashboard chart draw
+- `three` for the permissioned proof lattice
+- `lenis` for smooth scrolling
 
 ## Brand and data
 

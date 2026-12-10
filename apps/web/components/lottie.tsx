@@ -23,7 +23,7 @@ export function Lottie({
   autoplay?: boolean;
   fallback?: ReactNode;
 }) {
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState<boolean | null>(null);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,7 +33,10 @@ export function Lottie({
     return () => query.removeEventListener("change", onChange);
   }, []);
 
-  if (reducedMotion) return <>{fallback}</>;
+  // Wait for the client preference before mounting the player. This keeps the
+  // server markup stable and avoids aborting an in-flight animation download
+  // when the user prefers reduced motion.
+  if (reducedMotion === null || reducedMotion) return <>{fallback}</>;
 
   return (
     <div className={cn("pointer-events-none", className)} role="img" aria-label={label}>

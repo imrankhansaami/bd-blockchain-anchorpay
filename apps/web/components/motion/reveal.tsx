@@ -5,11 +5,11 @@ import {
   motion,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
+import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export function Reveal({
@@ -25,7 +25,7 @@ export function Reveal({
   y?: number;
   once?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   return (
     <motion.div
       className={className}
@@ -50,7 +50,7 @@ export function Stagger({
   delay?: number;
   gap?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
@@ -100,7 +100,7 @@ export function Parallax({
   distance?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -124,7 +124,7 @@ export function TiltCard({
   className?: string;
   intensity?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [intensity, -intensity]), {
@@ -178,7 +178,7 @@ export function Counter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const [value, setValue] = useState(0);
 
   useEffect(() => {

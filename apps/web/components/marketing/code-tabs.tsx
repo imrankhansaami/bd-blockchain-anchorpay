@@ -69,7 +69,7 @@ export function CodeTabs({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-white/10 bg-[#0a1412] shadow-2xl",
+        "min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0a1412] shadow-2xl",
         className,
       )}
     >

@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { animate, createDrawable } from "animejs";
+import { useReducedMotion } from "motion/react";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -36,6 +41,23 @@ const rows = [
 ];
 
 export function DashboardPreview() {
+  const chartPathRef = useRef<SVGPathElement>(null);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!chartPathRef.current || reduce) return;
+    const [drawable] = createDrawable(chartPathRef.current, 0, 0);
+    const animation = animate(drawable, {
+      draw: ["0 0", "1 1"],
+      duration: 1800,
+      delay: 420,
+      ease: "inOutSine",
+    });
+    return () => {
+      animation.pause();
+    };
+  }, [reduce]);
+
   return (
     <div className="relative mx-auto w-full max-w-[560px]">
       <div className="absolute -inset-6 rounded-[36px] bg-emerald-400/10 blur-2xl" />
@@ -116,6 +138,7 @@ export function DashboardPreview() {
                 fill="url(#previewFill)"
               />
               <path
+                ref={chartPathRef}
                 d="M0 92 C25 88 38 72 60 74 C82 76 94 58 118 60 C142 62 150 42 174 46 C198 50 210 66 234 58 C258 50 266 34 290 38 C314 42 326 28 350 32 C374 36 384 20 408 24 C432 28 444 14 460 10"
                 fill="none"
                 stroke="#0f766e"

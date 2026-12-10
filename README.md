@@ -377,9 +377,13 @@ Current status:
 
 The site uses free Lottie animations from [LottieFiles](https://lottiefiles.com) under the Lottie
 Simple License: payment success, processing, security shield and blockchain loading. The hero
-uses a Pexels stock video loop with layered parallax. Media is stored locally in
-`apps/web/public/animations` and `apps/web/public/video`; see
-[`docs/credits.md`](docs/credits.md).
+uses a Pexels stock video loop; the cross-border section adds a Mixkit city loop. Both have
+layered parallax, grain and gradient overlays.
+
+Interaction layers include Motion for scroll reveals and springs, Lenis for smooth scrolling,
+Anime.js for the settlement pipeline and dashboard chart draw, and Three.js for the permissioned
+proof lattice. Media is stored locally in `apps/web/public/animations` and
+`apps/web/public/video`; see [`docs/credits.md`](docs/credits.md).
 
 ## License
 

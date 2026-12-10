@@ -46,8 +46,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="anchor" data-scroll-behavior="smooth">
-      <body className={`${manrope.variable} ${plexMono.variable} font-sans antialiased`}>
+    <html lang="en" data-theme="anchor" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body
+        className={`${manrope.variable} ${plexMono.variable} font-sans antialiased`}
+        suppressHydrationWarning
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

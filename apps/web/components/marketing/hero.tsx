@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { DashboardPreview } from "@/components/marketing/dashboard-preview";
+import { Magnetic } from "@/components/motion/magnetic";
 import { Counter, TiltCard } from "@/components/motion/reveal";
 
 const words = ["Payments", "you", "can"];
@@ -46,7 +48,8 @@ const ticker = [
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -54,6 +57,18 @@ export function Hero() {
   const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -52]);
   const glowOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0.2]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reduce) {
+      video.pause();
+    } else {
+      video.play().catch(() => {
+        // Autoplay may be blocked; the poster remains visible.
+      });
+    }
+  }, [reduce]);
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-ink text-white">
@@ -63,6 +78,7 @@ export function Hero() {
         aria-hidden="true"
       >
         <video
+          ref={videoRef}
           className="hero-video h-full w-full object-cover opacity-50"
           autoPlay={!reduce}
           muted
@@ -118,20 +134,24 @@ export function Hero() {
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-7 flex flex-wrap items-center gap-3">
-            <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }}>
-              <Link href="/register" className="btn btn-primary gap-2 px-5">
-                Start accepting payments <ArrowRight className="h-4 w-4" />
-              </Link>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }}>
-              <Link
-                href="/checkout/demo_checkout_001"
-                className="btn btn-outline gap-2 border-white/15 bg-white/5 px-5 text-white hover:border-white/30 hover:bg-white/10"
-              >
-                See a live checkout
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </motion.div>
+            <Magnetic strength={6}>
+              <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }}>
+                <Link href="/register" className="btn btn-primary gap-2 px-5">
+                  Start accepting payments <ArrowRight className="h-4 w-4" />
+                </Link>
+              </motion.div>
+            </Magnetic>
+            <Magnetic strength={6}>
+              <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  href="/checkout/demo_checkout_001"
+                  className="btn btn-outline gap-2 border-white/15 bg-white/5 px-5 text-white hover:border-white/30 hover:bg-white/10"
+                >
+                  See a live checkout
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </motion.div>
+            </Magnetic>
           </motion.div>
 
           <motion.div

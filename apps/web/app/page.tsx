@@ -26,7 +26,10 @@ import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { Hero } from "@/components/marketing/hero";
 import { CodeTabs } from "@/components/marketing/code-tabs";
+import { Corridors } from "@/components/marketing/corridors";
 import { Lottie } from "@/components/lottie";
+import { LazyProofLattice } from "@/components/motion/lazy-proof-lattice";
+import { SettlementFlow } from "@/components/motion/settlement-flow";
 import { Parallax, Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion/reveal";
 
 const rails = ["VISA", "Mastercard", "AMERICAN EXPRESS", "bKash", "Nagad", "Rocket", "City Bank", "IBBL"];
@@ -620,12 +623,17 @@ export default function HomePage() {
             </div>
             </Reveal>
           </div>
+
+          <div className="mt-14">
+            <SettlementFlow />
+          </div>
         </section>
 
         {/* Proof section */}
         <section id="proof" className="relative overflow-hidden bg-ink text-white">
           <div className="absolute inset-0 bg-grid-dark opacity-50" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(16,185,129,0.16),transparent_60%)]" />
+          <LazyProofLattice className="proof-lattice pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_15%,transparent_78%)]" />
           <Parallax className="pointer-events-none absolute inset-0" distance={90}>
             <div className="h-full w-full bg-[radial-gradient(ellipse_at_30%_80%,rgba(20,184,166,0.16),transparent_55%)]" />
           </Parallax>
@@ -749,7 +757,7 @@ export default function HomePage() {
         <section id="developers" className="bg-white">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
             <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
-              <Reveal>
+              <Reveal className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
                   Developer experience
                 </p>
@@ -789,12 +797,14 @@ export default function HomePage() {
                   </Link>
                 </div>
               </Reveal>
-              <Reveal delay={0.1}>
-                <CodeTabs />
+              <Reveal delay={0.1} className="min-w-0">
+                <CodeTabs className="min-w-0" />
               </Reveal>
             </div>
           </div>
         </section>
+
+        <Corridors />
 
         {/* Pricing */}
         <section id="pricing" className="border-y border-base-300 bg-sand">
