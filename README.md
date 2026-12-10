@@ -36,6 +36,10 @@ the navigation. Both routes support **light and dark mode**; the choice is saved
 and defaults to the system preference. The merchant dashboard and admin console currently remain
 English and use the light application theme.
 
+| English | বাংলা |
+|---|---|
+| ![English homepage](docs/screenshots/home.png) | ![Bangla homepage](docs/screenshots/home-bn.png) |
+
 ### Run locally
 
 If the stack is running locally:
