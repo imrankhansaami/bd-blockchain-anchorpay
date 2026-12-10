@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anchorpay"
+version = "1.0.0"
+description = "BD Blockchain AnchorPay Python SDK for payments, settlements and marketplace escrow"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "BD Blockchain AnchorPay" }]
+
+[tool.setuptools.packages.find]
+include = ["anchorpay*"]
