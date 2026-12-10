@@ -386,8 +386,8 @@ uses a Pexels stock video loop; the cross-border section adds a Mixkit city loop
 layered parallax, grain and gradient overlays.
 
 Interaction layers include Motion for scroll reveals and springs, Lenis for smooth scrolling,
-Anime.js for the settlement pipeline and dashboard chart draw, and Three.js for the permissioned
-proof lattice. Media is stored locally in `apps/web/public/animations` and
+Anime.js for the hero rail, settlement pipeline and dashboard chart draw, and Three.js for the
+hero orbit and permissioned proof lattice. Media is stored locally in `apps/web/public/animations` and
 `apps/web/public/video`; see [`docs/credits.md`](docs/credits.md).
 
 ## License

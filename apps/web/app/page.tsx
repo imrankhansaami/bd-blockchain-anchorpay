@@ -28,6 +28,7 @@ import { Hero } from "@/components/marketing/hero";
 import { CodeTabs } from "@/components/marketing/code-tabs";
 import { Corridors } from "@/components/marketing/corridors";
 import { Lottie } from "@/components/lottie";
+import { AmbientVideo } from "@/components/motion/ambient-video";
 import { LazyProofLattice } from "@/components/motion/lazy-proof-lattice";
 import { SettlementFlow } from "@/components/motion/settlement-flow";
 import { assetPath } from "@/lib/base-path";
@@ -635,6 +636,13 @@ export default function HomePage() {
         <section id="proof" className="relative overflow-hidden bg-ink text-white">
           <div className="absolute inset-0 bg-grid-dark opacity-50" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(16,185,129,0.16),transparent_60%)]" />
+          <Parallax className="pointer-events-none absolute inset-0 opacity-25" distance={70}>
+            <AmbientVideo
+              src={assetPath("/video/hero-network.mp4")}
+              poster={assetPath("/video/hero-poster.webp")}
+              className="h-full w-full object-cover mix-blend-screen"
+            />
+          </Parallax>
           <LazyProofLattice className="proof-lattice pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_15%,transparent_78%)]" />
           <Parallax className="pointer-events-none absolute inset-0" distance={90}>
             <div className="h-full w-full bg-[radial-gradient(ellipse_at_30%_80%,rgba(20,184,166,0.16),transparent_55%)]" />

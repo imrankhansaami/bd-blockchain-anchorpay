@@ -1,15 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
 import { assetPath } from "@/lib/base-path";
 import { isStaticDemo } from "@/lib/static-demo";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { DashboardPreview } from "@/components/marketing/dashboard-preview";
+import { HeroRail } from "@/components/motion/hero-rail";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Counter, TiltCard } from "@/components/motion/reveal";
+
+const HeroOrbit = dynamic(() => import("@/components/motion/hero-orbit"), {
+  ssr: false,
+  loading: () => null,
+});
 
 const words = ["Payments", "you", "can"];
 
@@ -51,6 +58,7 @@ const ticker = [
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [showOrbit, setShowOrbit] = useState(false);
   const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -59,6 +67,14 @@ export function Hero() {
   const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -52]);
   const glowOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0.2]);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setShowOrbit(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -81,7 +97,7 @@ export function Hero() {
       >
         <video
           ref={videoRef}
-          className="hero-video h-full w-full object-cover opacity-50"
+          className="hero-video h-full w-full object-cover opacity-65"
           autoPlay={!reduce}
           muted
           loop
@@ -93,10 +109,13 @@ export function Hero() {
         </video>
       </motion.div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/82 to-ink/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/70" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/15" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       <div className="absolute inset-0 bg-grid-dark opacity-45" />
       <div className="video-grain absolute inset-0" />
+      {showOrbit && !reduce ? (
+        <HeroOrbit className="pointer-events-none absolute -right-28 top-12 hidden h-[640px] w-[640px] opacity-70 mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_8%,transparent_70%)] lg:block" />
+      ) : null}
       <motion.div
         className="absolute -left-40 top-40 h-80 w-80 rounded-full bg-teal-500/20 blur-3xl"
         style={reduce ? undefined : { opacity: glowOpacity }}
@@ -202,6 +221,10 @@ export function Hero() {
                 </p>
               </div>
             ))}
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="mt-7">
+            <HeroRail />
           </motion.div>
         </motion.div>
 
