@@ -35,6 +35,7 @@ import { KpiCard } from "@/components/dashboard/kpi-card";
 import { VolumeChart } from "@/components/dashboard/volume-chart";
 import { StatusBadge } from "@/components/status-badge";
 import { Modal } from "@/components/modal";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
 const speeds = [
   { value: "t0", label: "T+0", hint: "Instant, risk-based" },
@@ -151,37 +152,45 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard
-          label="Volume · 30d"
-          value={formatMoneyShort(data.volume_minor_30d)}
-          icon={TrendingUp}
-          spark={sparkVolume}
-          hint={`${formatMoney(data.volume_minor_30d)} gross`}
-        />
-        <KpiCard
-          label="Net revenue · 30d"
-          value={formatMoneyShort(data.net_revenue_minor_30d)}
-          icon={Wallet}
-          tone="emerald"
-          spark={sparkFees}
-          hint="Fees retained after refunds"
-        />
-        <KpiCard
-          label="Success rate"
-          value={`${data.success_rate.toFixed(1)}%`}
-          icon={CheckCircle2}
-          tone="sky"
-          hint={`${data.payment_count_30d} captured payments`}
-        />
-        <KpiCard
-          label="Pending settlement"
-          value={formatMoneyShort(data.pending_settlement_minor)}
-          icon={Clock}
-          tone="amber"
-          hint={`${data.anchored_batches} batches anchored`}
-        />
-      </div>
+      <Stagger className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StaggerItem className="h-full">
+          <KpiCard
+            label="Volume · 30d"
+            value={formatMoneyShort(data.volume_minor_30d)}
+            icon={TrendingUp}
+            spark={sparkVolume}
+            hint={`${formatMoney(data.volume_minor_30d)} gross`}
+          />
+        </StaggerItem>
+        <StaggerItem className="h-full">
+          <KpiCard
+            label="Net revenue · 30d"
+            value={formatMoneyShort(data.net_revenue_minor_30d)}
+            icon={Wallet}
+            tone="emerald"
+            spark={sparkFees}
+            hint="Fees retained after refunds"
+          />
+        </StaggerItem>
+        <StaggerItem className="h-full">
+          <KpiCard
+            label="Success rate"
+            value={`${data.success_rate.toFixed(1)}%`}
+            icon={CheckCircle2}
+            tone="sky"
+            hint={`${data.payment_count_30d} captured payments`}
+          />
+        </StaggerItem>
+        <StaggerItem className="h-full">
+          <KpiCard
+            label="Pending settlement"
+            value={formatMoneyShort(data.pending_settlement_minor)}
+            icon={Clock}
+            tone="amber"
+            hint={`${data.anchored_batches} batches anchored`}
+          />
+        </StaggerItem>
+      </Stagger>
 
       <div className="grid gap-4 xl:grid-cols-3">
         <div className="space-y-4 xl:col-span-2">

@@ -50,7 +50,7 @@ export function KpiCard({
     sky: "bg-sky-50 text-sky-700",
   };
   return (
-    <div className="rounded-2xl border border-base-300 bg-white p-4 sm:p-5">
+    <div className="rounded-2xl border border-base-300 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-700/20 hover:shadow-[0_22px_45px_-32px_rgba(15,118,110,0.45)] sm:p-5">
       <div className="flex items-center justify-between">
         <p className="text-[10.5px] font-medium uppercase tracking-[0.12em] text-base-content/40">
           {label}

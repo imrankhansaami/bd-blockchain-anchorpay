@@ -24,9 +24,10 @@ import {
 import { cn } from "@/lib/utils";
 import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
-import { DashboardPreview } from "@/components/marketing/dashboard-preview";
+import { Hero } from "@/components/marketing/hero";
 import { CodeTabs } from "@/components/marketing/code-tabs";
 import { Lottie } from "@/components/lottie";
+import { Parallax, Reveal, Stagger, StaggerItem, TiltCard } from "@/components/motion/reveal";
 
 const rails = ["VISA", "Mastercard", "AMERICAN EXPRESS", "bKash", "Nagad", "Rocket", "City Bank", "IBBL"];
 
@@ -177,95 +178,26 @@ export default function HomePage() {
       <SiteNav />
 
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-ink text-white">
-          <div className="absolute inset-0 bg-grid-dark opacity-60" />
-          <div className="absolute inset-0 hero-glow" />
-          <div className="absolute -left-40 top-40 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl" />
-          <div className="relative mx-auto grid max-w-7xl gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:gap-10 lg:py-24">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-medium text-emerald-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 pulse-dot" />
-                Sandbox live · Bangladesh + cross-border
-                <span className="text-emerald-200/40">·</span>
-                <span className="text-emerald-100/70">v1.0</span>
-              </div>
-
-              <h1 className="mt-6 text-[44px] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[68px]">
-                Payments you can
-                <br />
-                <span className="text-gradient-light">verify.</span>
-              </h1>
-
-              <p className="mt-5 max-w-xl text-[15px] leading-7 text-white/60 sm:text-base">
-                A merchant gateway for Bangladeshi marketplaces. Cards, bKash, Nagad and
-                cross-border payouts — with T+0 settlement, double-entry books and a Merkle
-                proof for every taka.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Link href="/register" className="btn btn-primary gap-2 px-5">
-                  Start accepting payments <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/checkout/demo_checkout_001"
-                  className="btn btn-outline gap-2 border-white/15 bg-white/5 px-5 text-white hover:border-white/30 hover:bg-white/10"
-                >
-                  See a live checkout
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-white/40">
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-300" /> No setup fee in sandbox
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-300" /> T+0/T+1 settlement
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-300" /> PCI DSS-ready scope
-                </span>
-              </div>
-
-              <div className="mt-10 grid max-w-lg grid-cols-2 gap-4 border-t border-white/10 pt-6 sm:grid-cols-4">
-                {[
-                  ["৳2.4M+", "sandbox volume"],
-                  ["99.99%", "target uptime"],
-                  ["T+0", "settlement"],
-                  ["2.0%", "MFS fee"],
-                ].map(([value, label]) => (
-                  <div key={label}>
-                    <p className="text-lg font-semibold tracking-tight text-white">{value}</p>
-                    <p className="mt-0.5 text-[10px] uppercase tracking-wider text-white/35">
-                      {label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative lg:pl-4">
-              <DashboardPreview />
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* Rails */}
         <section className="border-b border-base-300 bg-white">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-base-content/40">
+            <p className="shrink-0 text-xs font-medium uppercase tracking-[0.16em] text-base-content/40">
               Built on rails your customers already trust
             </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              {rails.map((rail) => (
-                <span
-                  key={rail}
-                  className="text-[11px] font-semibold tracking-wide text-base-content/45"
-                >
-                  {rail}
-                </span>
-              ))}
+            <div className="marquee relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              <div className="animate-marquee flex w-max items-center gap-8 py-1">
+                {[...rails, ...rails].map((rail, index) => (
+                  <span
+                    key={`${rail}-${index}`}
+                    className="inline-flex items-center gap-8 whitespace-nowrap text-[11px] font-semibold tracking-wide text-base-content/45"
+                  >
+                    {rail}
+                    <span className="h-1 w-1 rounded-full bg-teal-600/30" />
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -273,7 +205,7 @@ export default function HomePage() {
         {/* Problem */}
         <section id="about" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-            <div>
+            <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
                 The gap
               </p>
@@ -295,33 +227,35 @@ export default function HomePage() {
                   cryptographic receipt. Then let developers build on it.
                 </p>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <Stagger className="grid gap-4 sm:grid-cols-3">
               {problems.map((problem) => (
-                <div
-                  key={problem.number}
-                  className="card-lift rounded-2xl border border-base-300 bg-white p-5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-teal-50 text-teal-700">
-                      <problem.icon className="h-5 w-5" />
-                    </span>
-                    <span className="mono text-[10px] text-base-content/25">{problem.number}</span>
+                <StaggerItem key={problem.number} className="h-full">
+                  <div className="card-lift h-full rounded-2xl border border-base-300 bg-white p-5">
+                    <div className="flex items-center justify-between">
+                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-teal-50 text-teal-700">
+                        <problem.icon className="h-5 w-5" />
+                      </span>
+                      <span className="mono text-[10px] text-base-content/25">
+                        {problem.number}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-sm font-semibold">{problem.title}</h3>
+                    <p className="mt-2 text-[12.5px] leading-6 text-base-content/55">
+                      {problem.body}
+                    </p>
                   </div>
-                  <h3 className="mt-5 text-sm font-semibold">{problem.title}</h3>
-                  <p className="mt-2 text-[12.5px] leading-6 text-base-content/55">
-                    {problem.body}
-                  </p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </section>
 
         {/* Features bento */}
         <section id="features" className="border-y border-base-300 bg-white">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+            <Reveal>
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
@@ -338,7 +272,9 @@ export default function HomePage() {
                 Read the docs <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
+            </Reveal>
 
+            <Reveal delay={0.08}>
             <div className="mt-10 grid gap-4 lg:grid-cols-3">
               {/* Speed */}
               <div className="card-lift relative overflow-hidden rounded-3xl border border-base-300 bg-gradient-to-br from-teal-700 to-emerald-700 p-6 text-white lg:col-span-2">
@@ -547,13 +483,14 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+            </Reveal>
           </div>
         </section>
 
         {/* How it works */}
         <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-            <div>
+            <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
                 How it works
               </p>
@@ -599,8 +536,9 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
+            <Reveal delay={0.12}>
             <div className="relative">
               <div className="absolute -inset-5 rounded-[32px] bg-teal-700/[0.06]" />
               <div className="relative overflow-hidden rounded-3xl border border-base-300 bg-white shadow-soft">
@@ -680,6 +618,7 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+            </Reveal>
           </div>
         </section>
 
@@ -687,9 +626,12 @@ export default function HomePage() {
         <section id="proof" className="relative overflow-hidden bg-ink text-white">
           <div className="absolute inset-0 bg-grid-dark opacity-50" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(16,185,129,0.16),transparent_60%)]" />
+          <Parallax className="pointer-events-none absolute inset-0" distance={90}>
+            <div className="h-full w-full bg-[radial-gradient(ellipse_at_30%_80%,rgba(20,184,166,0.16),transparent_55%)]" />
+          </Parallax>
           <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
             <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-20">
-              <div>
+              <Reveal>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
                   Verifiable settlement
                 </p>
@@ -727,8 +669,10 @@ export default function HomePage() {
                     How anchoring works
                   </Link>
                 </div>
-              </div>
+              </Reveal>
 
+              <Reveal delay={0.1}>
+              <TiltCard intensity={4}>
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -795,6 +739,8 @@ export default function HomePage() {
                   <span className="mono">block 1,284,921</span>
                 </div>
               </div>
+              </TiltCard>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -803,7 +749,7 @@ export default function HomePage() {
         <section id="developers" className="bg-white">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
             <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
-              <div>
+              <Reveal>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
                   Developer experience
                 </p>
@@ -842,8 +788,10 @@ export default function HomePage() {
                     Create sandbox account
                   </Link>
                 </div>
-              </div>
-              <CodeTabs />
+              </Reveal>
+              <Reveal delay={0.1}>
+                <CodeTabs />
+              </Reveal>
             </div>
           </div>
         </section>
@@ -851,6 +799,7 @@ export default function HomePage() {
         {/* Pricing */}
         <section id="pricing" className="border-y border-base-300 bg-sand">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+            <Reveal>
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
                 Pricing
@@ -863,13 +812,14 @@ export default function HomePage() {
                 on volume, method mix and settlement speed.
               </p>
             </div>
+            </Reveal>
 
-            <div className="mt-10 grid gap-4 lg:grid-cols-3">
+            <Stagger className="mt-10 grid gap-4 lg:grid-cols-3">
               {pricing.map((plan) => (
+                <StaggerItem key={plan.name} className="h-full">
                 <div
-                  key={plan.name}
                   className={cn(
-                    "relative flex flex-col rounded-3xl border p-6",
+                    "relative flex h-full flex-col rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl",
                     plan.featured
                       ? "border-teal-700 bg-ink text-white shadow-2xl"
                       : "border-base-300 bg-white",
@@ -936,12 +886,15 @@ export default function HomePage() {
                     {plan.cta}
                   </Link>
                 </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
+            <Reveal delay={0.15}>
             <p className="mt-5 text-center text-[10px] text-base-content/35">
               Sandbox pricing shown for demonstration. Live MDR, settlement fees and taxes are
               set by the licensed operator and bank partners.
             </p>
+            </Reveal>
           </div>
         </section>
 
@@ -949,7 +902,7 @@ export default function HomePage() {
         <section id="security" className="bg-white">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
-              <div>
+              <Reveal>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
                   Security & compliance
                 </p>
@@ -965,8 +918,8 @@ export default function HomePage() {
                   PSO/PSP licence or licensed partner, PCI DSS validation, and bank/MFS
                   agreements. This build is designed for that model, not around it.
                 </div>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              </Reveal>
+              <Stagger className="grid gap-3 sm:grid-cols-2">
                 {[
                   [ShieldCheck, "PCI DSS scope", "Hosted checkout (SAQ-A) keeps PAN out of merchant systems."],
                   [Fingerprint, "3-D Secure", "Issuer authentication and risk-based challenge orchestration."],
@@ -977,16 +930,18 @@ export default function HomePage() {
                 ].map(([Icon, title, body]) => {
                   const IconComponent = Icon as typeof ShieldCheck;
                   return (
-                    <div key={String(title)} className="rounded-2xl border border-base-300 p-5">
-                      <IconComponent className="h-4 w-4 text-teal-700" />
-                      <h3 className="mt-3 text-[12px] font-semibold">{String(title)}</h3>
-                      <p className="mt-1 text-[11px] leading-5 text-base-content/50">
-                        {String(body)}
-                      </p>
-                    </div>
+                    <StaggerItem key={String(title)} className="h-full">
+                      <div className="h-full rounded-2xl border border-base-300 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-700/20 hover:shadow-lg">
+                        <IconComponent className="h-4 w-4 text-teal-700" />
+                        <h3 className="mt-3 text-[12px] font-semibold">{String(title)}</h3>
+                        <p className="mt-1 text-[11px] leading-5 text-base-content/50">
+                          {String(body)}
+                        </p>
+                      </div>
+                    </StaggerItem>
                   );
                 })}
-              </div>
+              </Stagger>
             </div>
           </div>
         </section>
@@ -994,6 +949,7 @@ export default function HomePage() {
         {/* FAQ */}
         <section className="border-t border-base-300 bg-sand">
           <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 lg:py-28">
+            <Reveal>
             <div className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
                 FAQ
@@ -1002,6 +958,8 @@ export default function HomePage() {
                 The questions we get first.
               </h2>
             </div>
+            </Reveal>
+            <Reveal delay={0.08}>
             <div className="mt-8 border-t border-base-300">
               {faqs.map((faq) => (
                 <details key={faq.q} className="group border-b border-base-300 py-5">
@@ -1015,13 +973,17 @@ export default function HomePage() {
                 </details>
               ))}
             </div>
+            </Reveal>
           </div>
         </section>
 
         {/* CTA */}
         <section className="bg-ink px-5 py-6 sm:px-8">
+          <Reveal>
           <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-600 px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
             <div className="absolute inset-0 bg-grid-dark opacity-40" />
+            <div className="float-soft absolute -right-16 -top-24 h-72 w-72 rounded-full bg-lime-300/10 blur-3xl" />
+            <div className="float-soft absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-emerald-300/10 blur-3xl [animation-delay:2s]" />
             <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-emerald-200/80">
@@ -1048,6 +1010,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </section>
       </main>
 

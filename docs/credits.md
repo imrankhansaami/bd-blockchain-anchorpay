@@ -16,6 +16,13 @@ license and is recorded here.
 The animations were downloaded as dotLottie files and are served locally from
 `apps/web/public/animations`, so the site does not make third-party runtime requests.
 
+## Video
+
+The hero loop is **“Futuristic Network of Glowing Connections”** by Nicola Narracci on
+[Pexels](https://www.pexels.com/video/futuristic-network-of-glowing-connections-35008786/),
+used under the [Pexels license](https://www.pexels.com/license/). It is compressed to 720p and
+served locally as `apps/web/public/video/hero-network.mp4`; the poster is a local WebP frame.
+
 ## Software
 
 - Next.js, React, Tailwind CSS, DaisyUI

@@ -121,6 +121,15 @@ export function SiteFooter() {
             >
               LottieFiles
             </a>
+            . Stock video by{" "}
+            <a
+              href="https://www.pexels.com"
+              target="_blank"
+              rel="noreferrer"
+              className="text-white/55 underline-offset-2 hover:text-white hover:underline"
+            >
+              Pexels
+            </a>
             .
           </p>
           <p className="max-w-xl">

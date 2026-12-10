@@ -103,6 +103,45 @@ export default function CheckoutPage() {
   }, [session]);
 
   useEffect(() => {
+    if (step !== "success" || !result || result.status !== "captured") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    void import("canvas-confetti").then(({ default: confetti }) => {
+      if (cancelled) return;
+      const colors = ["#0f766e", "#10b981", "#a3e635", "#fbbf24"];
+      confetti({
+        particleCount: 80,
+        spread: 72,
+        startVelocity: 38,
+        origin: { y: 0.72 },
+        colors,
+        disableForReducedMotion: true,
+      });
+      window.setTimeout(() => {
+        confetti({
+          particleCount: 45,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0, y: 0.75 },
+          colors,
+          disableForReducedMotion: true,
+        });
+        confetti({
+          particleCount: 45,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1, y: 0.75 },
+          colors,
+          disableForReducedMotion: true,
+        });
+      }, 180);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [step, result]);
+
+  useEffect(() => {
     if (step !== "pending") return;
     const timer = window.setInterval(async () => {
       try {

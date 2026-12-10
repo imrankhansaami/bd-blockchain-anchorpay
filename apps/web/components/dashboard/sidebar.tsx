@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import {
   ArrowLeftRight,
   Code2,
@@ -90,13 +91,22 @@ export function Sidebar({
                   href={item.href}
                   onClick={onClose}
                   className={cn(
-                    "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[12.5px] font-medium transition",
+                    "relative flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[12.5px] font-medium transition",
                     active
-                      ? "bg-white/10 text-white"
+                      ? "text-white"
                       : "text-white/55 hover:bg-white/5 hover:text-white/85",
                   )}
                 >
-                  <item.icon className={cn("h-4 w-4", active ? "text-emerald-300" : "")} />
+                  {active ? (
+                    <motion.span
+                      layoutId="sidebar-active"
+                      className="absolute inset-0 rounded-lg bg-white/10"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  ) : null}
+                  <item.icon
+                    className={cn("relative h-4 w-4", active ? "text-emerald-300" : "")}
+                  />
                   {item.label}
                   {item.href === "/dashboard/escrow" ? (
                     <span className="ml-auto rounded-full bg-emerald-400/15 px-1.5 py-0.5 text-[8px] font-semibold text-emerald-300">

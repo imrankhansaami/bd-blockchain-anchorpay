@@ -367,8 +367,10 @@ Current status:
 ## Motion & credits
 
 The site uses free Lottie animations from [LottieFiles](https://lottiefiles.com) under the Lottie
-Simple License: payment success, processing, security shield and blockchain loading. Files are
-stored locally in `apps/web/public/animations`; see [`docs/credits.md`](docs/credits.md).
+Simple License: payment success, processing, security shield and blockchain loading. The hero
+uses a Pexels stock video loop with layered parallax. Media is stored locally in
+`apps/web/public/animations` and `apps/web/public/video`; see
+[`docs/credits.md`](docs/credits.md).
 
 ## License
 
