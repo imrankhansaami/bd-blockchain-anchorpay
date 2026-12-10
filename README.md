@@ -41,6 +41,10 @@ English and use the light application theme.
 |---|---|
 | ![English homepage](docs/screenshots/home.png) | ![Bangla homepage](docs/screenshots/home-bn.png) |
 
+| Payment methods, EMI & Bangla QR | Invoice demo |
+|---|---|
+| ![Payment methods and EMI](docs/screenshots/payment-methods.png) | ![Invoice demo](docs/screenshots/invoice-demo.png) |
+
 ### Run locally
 
 If the stack is running locally:

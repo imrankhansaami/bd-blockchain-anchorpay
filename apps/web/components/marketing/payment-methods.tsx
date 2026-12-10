@@ -289,6 +289,11 @@ export function PaymentMethods() {
               >
                 Try the checkout demo <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[9px] uppercase tracking-[0.12em] text-white/35">
+                <span>5-minute sandbox</span>
+                <span>24/7 support</span>
+                <span>Campaign management</span>
+              </div>
             </div>
           </div>
         </div>

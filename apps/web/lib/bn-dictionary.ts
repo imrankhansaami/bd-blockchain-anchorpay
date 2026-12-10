@@ -249,6 +249,9 @@ export const bnDictionary: Record<string, string> = {
   "Learn more": "আরও জানুন",
   "Channel counts describe the production connector model. Sandbox availability depends on partner enablement; EMI and international acquiring require bank/PSP approval.":
     "চ্যানেল সংখ্যা প্রোডাকশন কানেক্টর মডেলের জন্য। স্যান্ডবক্সে প্রাপ্যতা পার্টনার এনাবলমেন্টের ওপর নির্ভর করে; EMI ও ইন্টারন্যাশনাল অ্যাকোয়ারিংয়ের জন্য ব্যাংক/PSP অনুমোদন প্রয়োজন।",
+  "5-minute sandbox": "৫ মিনিটে স্যান্ডবক্স",
+  "24/7 support": "২৪/৭ সাপোর্ট",
+  "Campaign management": "ক্যাম্পেইন ম্যানেজমেন্ট",
 
   // Industry solutions
   Solutions: "সমাধান",
