@@ -93,7 +93,7 @@ export function HeroRail() {
             ref={(node) => {
               dotRefs.current[index] = node;
             }}
-            className="absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-lime-300 shadow-[0_0_8px_2px_rgba(163,230,53,0.55)]"
+            className="flow-packet absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-lime-300 shadow-[0_0_8px_2px_rgba(163,230,53,0.55)]"
             style={{ left: "0%" }}
           />
         ))}
