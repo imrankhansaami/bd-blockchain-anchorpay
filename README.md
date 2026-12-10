@@ -15,7 +15,16 @@ escrow, cross-border quotes and permissioned on-chain proofs.
 
 ---
 
-## Demo
+## Live demo
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/imrankhansaami/bd-blockchain-anchorpay)
+
+The [`render.yaml`](render.yaml) Blueprint provisions the Next.js web app, the FastAPI service
+and a managed Postgres database in one go. The demo seed is idempotent, so first boot creates the
+merchant, payments, settlements, escrow orders, webhook endpoint and cross-border payout.
+Free Render services sleep after inactivity, so the first request after a pause can take a minute.
+
+### Run locally
 
 If the stack is running locally:
 
@@ -73,7 +82,7 @@ The full competitive analysis of EPS and the Bangladesh market is in
 | Chain | Solidity 0.8.28, Hardhat 2, OpenZeppelin 5, ethers 6 |
 | Chain target | Permissioned EVM (Hardhat local; Besu/QBFT-ready config) |
 | Docs / SDKs | OpenAPI, Markdown, TypeScript SDK, Python SDK |
-| Deploy | Docker Compose, standalone Next.js build |
+| Deploy | Docker Compose, Render Blueprint (Docker), standalone Next.js build |
 
 ---
 
