@@ -23,7 +23,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="grid min-h-screen place-items-center bg-sand">
+      <div data-theme="anchor" className="grid min-h-screen place-items-center bg-sand">
         <div className="flex items-center gap-2 text-sm text-base-content/50">
           <Loader2 className="h-4 w-4 animate-spin" /> Loading workspace…
         </div>
@@ -36,7 +36,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const isOps = user.role === "admin" || user.role === "ops";
   if (isOps && pathname.startsWith("/dashboard")) {
     return (
-      <div className="grid min-h-screen place-items-center bg-sand">
+      <div data-theme="anchor" className="grid min-h-screen place-items-center bg-sand">
         <div className="flex items-center gap-2 text-sm text-base-content/50">
           <Loader2 className="h-4 w-4 animate-spin" /> Opening operations console…
         </div>
@@ -45,7 +45,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f7f5]">
+    <div data-theme="anchor" className="min-h-screen bg-[#f4f7f5]">
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="lg:pl-[248px]">
         <Topbar onMenu={() => setSidebarOpen(true)} />

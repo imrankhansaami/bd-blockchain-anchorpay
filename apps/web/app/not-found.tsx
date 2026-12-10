@@ -4,7 +4,7 @@ import { Logo } from "@/components/logo";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-sand px-6 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-base-200 px-6 text-center">
       <Logo />
       <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">
         404

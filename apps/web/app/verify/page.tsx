@@ -56,7 +56,7 @@ export default function VerifyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-sand">
+    <div className="min-h-screen bg-base-200">
       <SiteNav />
       <main>
         <section className="relative overflow-hidden bg-ink text-white">
@@ -132,7 +132,7 @@ export default function VerifyPage() {
           ) : null}
 
           {proof ? (
-            <div className="rounded-3xl border border-base-300 bg-white p-5 shadow-soft sm:p-7">
+            <div className="rounded-3xl border border-base-300 bg-base-100 p-5 shadow-soft sm:p-7">
               <div className="mb-4 flex items-center gap-2">
                 <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-50 text-emerald-600">
                   <Sparkles className="h-4 w-4" />
@@ -153,7 +153,7 @@ export default function VerifyPage() {
                 ["2", "Pick a payment", "Its leaf commits to the payment ID, amount, fee and net."],
                 ["3", "Recompute", "Hash the leaf with each sibling. The result must equal the root."],
               ].map(([step, title, body]) => (
-                <div key={step} className="rounded-2xl border border-base-300 bg-white p-5">
+                <div key={step} className="rounded-2xl border border-base-300 bg-base-100 p-5">
                   <span className="mono text-[10px] text-teal-700">{step.padStart(2, "0")}</span>
                   <h3 className="mt-2 text-xs font-semibold">{title}</h3>
                   <p className="mt-1 text-[10.5px] leading-5 text-base-content/45">{body}</p>
@@ -162,7 +162,7 @@ export default function VerifyPage() {
             </div>
           ) : null}
 
-          <div className="mt-6 rounded-2xl border border-base-300 bg-white p-5">
+          <div className="mt-6 rounded-2xl border border-base-300 bg-base-100 p-5">
             <h2 className="text-sm font-semibold">What this proves — and what it doesn&apos;t</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <div>

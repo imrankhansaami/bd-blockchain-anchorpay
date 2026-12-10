@@ -4,7 +4,7 @@ import { Logo } from "@/components/logo";
 
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid min-h-screen bg-sand lg:grid-cols-[1.02fr_1fr]">
+    <div data-theme="anchor" className="grid min-h-screen bg-sand lg:grid-cols-[1.02fr_1fr]">
       <aside className="relative hidden overflow-hidden bg-ink p-10 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="absolute inset-0 bg-grid-dark opacity-50" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(16,185,129,0.2),transparent_60%)]" />

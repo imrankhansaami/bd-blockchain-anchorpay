@@ -29,6 +29,13 @@ the full stack. Run it locally with Docker Compose or the commands below.
 The static preview is deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
 on every push to `main`.
 
+### Languages & themes
+
+The marketing site ships in **English** (`/`) and **Bangla** (`/bn`), with a language switcher in
+the navigation. Both routes support **light and dark mode**; the choice is saved in the browser
+and defaults to the system preference. The merchant dashboard and admin console currently remain
+English and use the light application theme.
+
 ### Run locally
 
 If the stack is running locally:

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
-import { isStaticDemo, staticDemoRepo } from "@/lib/static-demo";
+import { StaticDemoBadge } from "@/components/static-demo-badge";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -39,6 +39,12 @@ export const metadata: Metadata = {
       "T+0 settlement, double-entry books and a Merkle proof for every taka. Built for Bangladeshi marketplaces.",
     type: "website",
   },
+  alternates: {
+    languages: {
+      en: "/",
+      bn: "/bn",
+    },
+  },
 };
 
 export const viewport: Viewport = {
@@ -48,26 +54,19 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="anchor" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var key="anchorpay.theme";var saved=localStorage.getItem(key);var dark=window.matchMedia("(prefers-color-scheme: dark)").matches;var theme=saved==="dark"||saved==="light"?saved:(dark?"dark":"light");document.documentElement.dataset.theme=theme==="dark"?"anchor-dark":"anchor";document.documentElement.style.colorScheme=theme;}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         className={`${manrope.variable} ${plexMono.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
         <Providers>{children}</Providers>
-        {isStaticDemo ? (
-          <div className="pointer-events-none fixed inset-x-0 bottom-3 z-[60] flex justify-center px-4">
-            <div className="pointer-events-auto max-w-full rounded-full border border-amber-300/70 bg-amber-50/95 px-3.5 py-1.5 text-center text-[10px] leading-4 text-amber-900 shadow-lg backdrop-blur">
-              GitHub Pages preview ·{" "}
-              <a
-                href={staticDemoRepo}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold underline underline-offset-2"
-              >
-                run the full sandbox
-              </a>
-            </div>
-          </div>
-        ) : null}
+        <StaticDemoBadge />
       </body>
     </html>
   );

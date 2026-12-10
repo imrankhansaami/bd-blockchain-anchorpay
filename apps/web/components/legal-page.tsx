@@ -13,7 +13,7 @@ export function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-sand">
+    <div className="min-h-screen bg-base-200">
       <SiteNav />
       <main>
         <section className="bg-ink text-white">
@@ -27,7 +27,7 @@ export function LegalPage({
           </div>
         </section>
         <article className="mx-auto max-w-4xl px-5 py-10 sm:px-8 lg:py-14">
-          <div className="space-y-7 rounded-2xl border border-base-300 bg-white p-6 sm:p-9 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:text-sm [&_h3]:font-semibold [&_li]:text-[12px] [&_li]:leading-6 [&_li]:text-base-content/60 [&_p]:text-[12px] [&_p]:leading-6 [&_p]:text-base-content/60 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
+          <div className="space-y-7 rounded-2xl border border-base-300 bg-base-100 p-6 sm:p-9 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:text-sm [&_h3]:font-semibold [&_li]:text-[12px] [&_li]:leading-6 [&_li]:text-base-content/60 [&_p]:text-[12px] [&_p]:leading-6 [&_p]:text-base-content/60 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
             {children}
           </div>
         </article>

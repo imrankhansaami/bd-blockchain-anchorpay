@@ -44,13 +44,17 @@ const columns = [
   },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "en" }: { locale?: "en" | "bn" }) {
+  const homeHref = locale === "bn" ? "/bn" : "/";
+  const localHref = (href: string) =>
+    locale === "bn" && href.startsWith("/#") ? `/bn${href.slice(1)}` : href;
+
   return (
     <footer className="border-t border-white/10 bg-ink text-white">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_2fr]">
           <div>
-            <Logo textClassName="text-white" />
+            <Logo href={homeHref} textClassName="text-white" />
             <p className="mt-4 max-w-sm text-sm leading-6 text-white/55">
               Payments you can verify. A merchant gateway for Bangladeshi marketplaces,
               with double-entry settlement and permissioned on-chain proofs.
@@ -97,7 +101,7 @@ export function SiteFooter() {
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <Link
-                        href={link.href}
+                        href={localHref(link.href)}
                         className="text-sm text-white/60 transition hover:text-white"
                       >
                         {link.label}

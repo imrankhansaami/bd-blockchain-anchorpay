@@ -38,7 +38,7 @@ export const metadata = {
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen bg-sand">
+    <div className="min-h-screen bg-base-200">
       <SiteNav />
       <main>
         <section className="relative overflow-hidden bg-ink text-white">
@@ -83,13 +83,13 @@ export default function DocsPage() {
                   <a
                     key={id}
                     href={`#${id}`}
-                    className="block rounded-lg px-2.5 py-1.5 text-[11px] text-base-content/50 transition hover:bg-white hover:text-teal-800"
+                    className="block rounded-lg px-2.5 py-1.5 text-[11px] text-base-content/50 transition hover:bg-base-100 hover:text-teal-800"
                   >
                     {label}
                   </a>
                 ))}
               </nav>
-              <div className="mt-5 rounded-xl border border-base-300 bg-white p-3">
+              <div className="mt-5 rounded-xl border border-base-300 bg-base-100 p-3">
                 <p className="text-[10px] font-semibold">Base URL</p>
                 <p className="mono mt-1 break-all text-[9.5px] text-base-content/50">
                   http://localhost:3000/api/v1
@@ -121,7 +121,7 @@ export default function DocsPage() {
                 ].map(([Icon, title, body]) => {
                   const IconComponent = Icon as typeof KeyRound;
                   return (
-                    <div key={String(title)} className="rounded-xl border border-base-300 bg-white p-4">
+                    <div key={String(title)} className="rounded-xl border border-base-300 bg-base-100 p-4">
                       <IconComponent className="h-4 w-4 text-teal-700" />
                       <p className="mt-2 text-[11px] font-semibold">{String(title)}</p>
                       <p className="mt-1 text-[10px] leading-5 text-base-content/40">{String(body)}</p>
@@ -160,7 +160,7 @@ curl https://api.bdblockchainanchorpay.dev/v1/payments \\
                 and body return the original response.
               </p>
               <CodeTabs className="mt-3" />
-              <div className="mt-3 rounded-xl border border-base-300 bg-white p-4">
+              <div className="mt-3 rounded-xl border border-base-300 bg-base-100 p-4">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-base-content/35">
                   Response
                 </p>
@@ -185,7 +185,7 @@ curl https://api.bdblockchainanchorpay.dev/v1/payments \\
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {["card", "card_intl", "mfs_bkash", "mfs_nagad", "mfs_rocket", "bank"].map((method) => (
-                  <span key={method} className="rounded-full border border-base-300 bg-white px-3 py-1.5 text-[10px] mono">
+                  <span key={method} className="rounded-full border border-base-300 bg-base-100 px-3 py-1.5 text-[10px] mono">
                     {method}
                   </span>
                 ))}
@@ -213,14 +213,14 @@ curl https://api.bdblockchainanchorpay.dev/v1/payments \\
                 operations.
               </p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-base-300 bg-white p-4">
+                <div className="rounded-xl border border-base-300 bg-base-100 p-4">
                   <CreditCard className="h-4 w-4 text-teal-700" />
                   <p className="mt-2 text-[11px] font-semibold">T+0 / T+1 / T+2</p>
                   <p className="mt-1 text-[10px] leading-5 text-base-content/40">
                     Risk-based eligibility. The cutoff is enforced server-side.
                   </p>
                 </div>
-                <div className="rounded-xl border border-base-300 bg-white p-4">
+                <div className="rounded-xl border border-base-300 bg-base-100 p-4">
                   <Landmark className="h-4 w-4 text-teal-700" />
                   <p className="mt-2 text-[11px] font-semibold">Bank payout reference</p>
                   <p className="mt-1 text-[10px] leading-5 text-base-content/40">
@@ -320,7 +320,7 @@ function verify(rawBody, signature, secret) {
 
             <section id="errors" className="scroll-mt-24">
               <h2 className="text-lg font-semibold tracking-tight">Errors</h2>
-              <div className="mt-3 overflow-hidden rounded-xl border border-base-300 bg-white">
+              <div className="mt-3 overflow-hidden rounded-xl border border-base-300 bg-base-100">
                 <table className="table table-sm">
                   <thead>
                     <tr className="text-[9px] uppercase tracking-wider text-base-content/35">
@@ -353,7 +353,7 @@ function verify(rawBody, signature, secret) {
             <section id="test-data" className="scroll-mt-24">
               <h2 className="text-lg font-semibold tracking-tight">Test data</h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-base-300 bg-white p-4">
+                <div className="rounded-xl border border-base-300 bg-base-100 p-4">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-base-content/35">
                     Cards
                   </p>
@@ -363,7 +363,7 @@ function verify(rawBody, signature, secret) {
                     <div className="flex justify-between gap-2"><span>Insufficient</span><span className="mono">4000 0000 0000 9995</span></div>
                   </div>
                 </div>
-                <div className="rounded-xl border border-base-300 bg-white p-4">
+                <div className="rounded-xl border border-base-300 bg-base-100 p-4">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-base-content/35">
                     Wallets
                   </p>
@@ -392,7 +392,7 @@ function verify(rawBody, signature, secret) {
                   ["TypeScript", "packages/sdk-js", "Typed payments, refunds, settlements"],
                   ["Python", "packages/sdk-python", "Sync client with typed models"],
                 ].map(([name, path, description]) => (
-                  <div key={name} className="rounded-xl border border-base-300 bg-white p-4">
+                  <div key={name} className="rounded-xl border border-base-300 bg-base-100 p-4">
                     <p className="text-[11px] font-semibold">{name}</p>
                     <p className="mono mt-1 text-[9.5px] text-base-content/35">{path}</p>
                     <p className="mt-1 text-[10px] leading-5 text-base-content/45">{description}</p>
@@ -409,7 +409,7 @@ function verify(rawBody, signature, secret) {
               </div>
             </section>
 
-            <div className="flex items-start gap-2 rounded-xl border border-base-300 bg-white p-4 text-[10.5px] leading-5 text-base-content/45">
+            <div className="flex items-start gap-2 rounded-xl border border-base-300 bg-base-100 p-4 text-[10.5px] leading-5 text-base-content/45">
               <Webhook className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
               This BD Blockchain AnchorPay reference implementation is not a licensed payment service. Live operation
               requires a Bangladesh Bank PSO/PSP licence or licensed partner, bank/MFS agreements

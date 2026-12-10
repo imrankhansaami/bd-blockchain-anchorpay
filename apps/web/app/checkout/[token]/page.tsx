@@ -224,7 +224,7 @@ export default function CheckoutPage() {
 
   if (!isStaticDemo && isLoading) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#f3f5f1]">
+      <div data-theme="anchor" className="grid min-h-screen place-items-center bg-[#f3f5f1]">
         <div className="flex items-center gap-2 text-sm text-base-content/40">
           <Loader2 className="h-4 w-4 animate-spin" /> Loading checkout…
         </div>
@@ -234,7 +234,7 @@ export default function CheckoutPage() {
 
   if (error || !session) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#f3f5f1] px-5">
+      <div data-theme="anchor" className="grid min-h-screen place-items-center bg-[#f3f5f1] px-5">
         <div className="w-full max-w-md rounded-2xl border border-base-300 bg-white p-8 text-center shadow-soft">
           <CircleAlert className="mx-auto h-8 w-8 text-error/60" />
           <h1 className="mt-3 text-lg font-semibold">Checkout not found</h1>
@@ -693,7 +693,7 @@ function CheckoutFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#f3f5f1]">
+    <div data-theme="anchor" className="min-h-screen bg-[#f3f5f1]">
       <header className="border-b border-base-300 bg-white/80 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-5">
           <div className="flex items-center gap-2">

@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Languages, Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useAuth } from "@/lib/auth";
 import { isStaticDemo, staticDemoRepo } from "@/lib/static-demo";
 import { cn } from "@/lib/utils";
@@ -18,10 +19,21 @@ const links = [
   { href: "/verify", label: "Verify" },
 ];
 
-export function SiteNav({ dark = true }: { dark?: boolean }) {
+export function SiteNav({
+  dark = true,
+  locale = "en",
+}: {
+  dark?: boolean;
+  locale?: "en" | "bn";
+}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { user } = useAuth();
+  const homeHref = locale === "bn" ? "/bn" : "/";
+  const languageHref = locale === "bn" ? "/" : "/bn";
+  const languageLabel = locale === "bn" ? "English" : "বাংলা";
+  const localHref = (href: string) =>
+    locale === "bn" && href.startsWith("/#") ? `/bn${href.slice(1)}` : href;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -50,13 +62,13 @@ export function SiteNav({ dark = true }: { dark?: boolean }) {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Logo textClassName={dark ? "text-white" : "text-base-content"} />
+        <Logo href={homeHref} textClassName={dark ? "text-white" : "text-base-content"} />
 
         <nav className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={localHref(link.href)}
               className={cn(
                 "group relative rounded-lg px-3 py-2 text-sm font-medium transition",
                 dark
@@ -77,7 +89,20 @@ export function SiteNav({ dark = true }: { dark?: boolean }) {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-1 lg:flex">
+          <Link
+            href={languageHref}
+            data-no-translate
+            aria-label={locale === "bn" ? "Switch to English" : "বাংলা ভাষায় দেখুন"}
+            className={cn(
+              "btn btn-ghost btn-sm gap-1.5",
+              dark ? "text-white/70 hover:bg-white/10 hover:text-white" : "",
+            )}
+          >
+            <Languages className="h-4 w-4" />
+            <span className="text-[11px] font-medium">{languageLabel}</span>
+          </Link>
+          <ThemeToggle dark={dark} />
           {isStaticDemo ? (
             <a
               href={staticDemoRepo}
@@ -136,7 +161,7 @@ export function SiteNav({ dark = true }: { dark?: boolean }) {
             {links.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={localHref(link.href)}
                 onClick={() => setOpen(false)}
                 className={cn(
                   "rounded-lg px-3 py-2.5 text-sm font-medium",
@@ -147,7 +172,22 @@ export function SiteNav({ dark = true }: { dark?: boolean }) {
               </Link>
             ))}
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 pb-3">
+          <div className="mb-2 flex items-center justify-between border-t border-white/10 pt-2">
+            <Link
+              href={languageHref}
+              data-no-translate
+              onClick={() => setOpen(false)}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium",
+                dark ? "text-white/75 hover:bg-white/10" : "hover:bg-base-200",
+              )}
+            >
+              <Languages className="h-4 w-4" />
+              {languageLabel}
+            </Link>
+            <ThemeToggle dark={dark} />
+          </div>
+          <div className="mt-1 grid grid-cols-2 gap-2 pb-3">
             {isStaticDemo ? (
               <a
                 href={staticDemoRepo}
