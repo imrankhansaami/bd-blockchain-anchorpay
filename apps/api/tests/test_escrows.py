@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from tests.utils import balance, make_payment, pay_checkout
+from tests.utils import balance
 
 
 def create_escrow(client, auth, order="ESC-001", amount=50_000, fee=1_000, hours=0):
