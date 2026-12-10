@@ -5,7 +5,7 @@ import { useTheme } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 
 export function ThemeToggle({
-  dark = true,
+  dark = false,
   className,
 }: {
   dark?: boolean;

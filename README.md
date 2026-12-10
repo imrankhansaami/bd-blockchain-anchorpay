@@ -97,7 +97,7 @@ The full competitive analysis of EPS and the Bangladesh market is in
 
 | Layer | Technology |
 |---|---|
-| Web | Next.js 16, React 19, Tailwind CSS 4, DaisyUI 5, Recharts |
+| Web | Next.js 16, React 19, Tailwind CSS 4, DaisyUI 5, Recharts, Inter + Noto Sans Bengali |
 | API | FastAPI, SQLAlchemy 2, Pydantic 2, JWT, Argon2 |
 | Ledger | PostgreSQL / SQLite, integer minor units, balanced journals |
 | Chain | Solidity 0.8.28, Hardhat 2, OpenZeppelin 5, ethers 6 |
@@ -406,6 +406,10 @@ The site uses free Lottie animations from [LottieFiles](https://lottiefiles.com)
 Simple License: payment success, processing, security shield and blockchain loading. The hero
 uses a Pexels stock video loop; the cross-border section adds a Mixkit city loop. Both have
 layered parallax, grain and gradient overlays.
+
+The header follows a Stripe-inspired layout: a compact logo, Product/Solutions/Developers
+mega-menus, language and theme controls and a primary CTA. Inter is the Latin typeface; Noto Sans
+Bengali handles Bangla copy.
 
 Interaction layers include Motion for scroll reveals and springs, Lenis for smooth scrolling,
 Anime.js for the hero rail, settlement pipeline and dashboard chart draw, and Three.js for the
