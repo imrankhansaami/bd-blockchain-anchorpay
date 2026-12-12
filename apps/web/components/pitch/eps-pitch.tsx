@@ -86,14 +86,16 @@ export function EpsPitch() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="btn btn-ghost btn-sm btn-circle text-base-content/65 hover:bg-base-200 hover:text-base-content"
+              className="btn btn-ghost btn-sm btn-circle hidden text-base-content/65 hover:bg-base-200 hover:text-base-content sm:inline-flex"
               aria-label="Print or save as PDF"
               title="Print / Save PDF"
             >
               <Printer className="h-4 w-4" />
             </button>
-            <Link href="/verify" className="btn btn-primary btn-sm gap-1.5">
-              Live proof demo <ArrowUpRight className="h-3.5 w-3.5" />
+            <Link href="/verify" className="btn btn-primary btn-sm gap-1.5 px-3">
+              <span className="hidden sm:inline">Live proof demo</span>
+              <span className="sm:hidden">Proof</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
