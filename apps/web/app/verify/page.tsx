@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { CircleAlert, Loader2, Search, ShieldCheck, Sparkles } from "lucide-react";
 import type { SettlementProof } from "@/lib/types";
 import { apiFetch, ApiError } from "@/lib/api";
+import { isStaticDemo } from "@/lib/static-demo";
+import { staticDemoProof } from "@/lib/static-proof";
 import { ProofView } from "@/components/proof-view";
 import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
@@ -19,6 +21,11 @@ export default function VerifyPage() {
   async function verifyValues(settlement: string, payment: string) {
     if (!settlement.trim() || !payment.trim()) {
       setError("Enter both the settlement ID and a payment ID from that batch.");
+      return;
+    }
+    if (isStaticDemo) {
+      setError(null);
+      setProof(staticDemoProof);
       return;
     }
     setLoading(true);
@@ -40,11 +47,13 @@ export default function VerifyPage() {
     if (autoRan.current) return;
     autoRan.current = true;
     const params = new URLSearchParams(window.location.search);
-    const settlement = params.get("settlement") ?? "";
-    const payment = params.get("payment") ?? "";
+    const settlement = params.get("settlement") ?? (isStaticDemo ? staticDemoProof.settlement_id : "");
+    const payment = params.get("payment") ?? (isStaticDemo ? staticDemoProof.payment_id : "");
     setSettlementId(settlement);
     setPaymentId(payment);
-    if (settlement && payment) {
+    if (isStaticDemo) {
+      setProof(staticDemoProof);
+    } else if (settlement && payment) {
       void verifyValues(settlement, payment);
     }
     // Auto-verify runs once for a deep link; manual submits call verifyValues directly.
@@ -121,6 +130,18 @@ export default function VerifyPage() {
         </section>
 
         <section className="mx-auto max-w-4xl px-5 py-12 sm:px-8 lg:py-16">
+          {isStaticDemo ? (
+            <div className="mb-5 flex items-start gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-[11px] leading-5 text-emerald-900">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              <p>
+                <strong className="font-semibold">Preloaded sandbox proof.</strong>{" "}
+                The Merkle root below is real keccak256 and recomputes entirely in your browser.
+                The chain anchor is simulated on the static preview; run the full stack to anchor
+                a live batch.
+              </p>
+            </div>
+          ) : null}
+
           {error ? (
             <div className="flex items-start gap-2 rounded-2xl border border-error/20 bg-error/5 p-4 text-sm text-error">
               <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />

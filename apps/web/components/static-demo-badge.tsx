@@ -6,7 +6,14 @@ import { isStaticDemo, staticDemoRepo } from "@/lib/static-demo";
 export function StaticDemoBadge() {
   const pathname = usePathname();
   if (!isStaticDemo) return null;
-  if (pathname?.includes("/checkout") || pathname?.includes("/invoice")) return null;
+  if (
+    pathname?.includes("/checkout") ||
+    pathname?.includes("/invoice") ||
+    pathname?.includes("/pitch") ||
+    pathname?.includes("/verify")
+  ) {
+    return null;
+  }
 
   const bangla = pathname?.includes("/bn") ?? false;
 

@@ -30,6 +30,14 @@ The static preview is deployed by [`.github/workflows/pages.yml`](.github/workfl
 on every push to `main`. It includes a channel explorer with cards, MFS, banks, wallets, an EMI
 calculator, Bangla QR, a demo invoice, industry solutions and plugin/SDK content.
 
+### EPS founder briefing
+
+A private, no-index briefing page is available at
+[`/pitch/eps`](https://imrankhansaami.github.io/bd-blockchain-anchorpay/pitch/eps/). It positions
+AnchorPay as an add-on settlement and audit layer beside the EPS gateway, with a 30-day technical
+collaboration ask and a Bangla summary. The 10-minute talk track, demo checklist and objection
+handling are in [`docs/pitch/eps-demo-script.md`](docs/pitch/eps-demo-script.md).
+
 ### Languages & themes
 
 The marketing site ships in **English** (`/`) and **Bangla** (`/bn`), with a language switcher in
@@ -140,6 +148,7 @@ The full competitive analysis of EPS and the Bangladesh market is in
 - Permissioned chain health and public status page
 
 ### Blockchain
+- Static proof demo: a real keccak256 Merkle path recomputed in the browser on `/verify`
 - `SettlementRegistry.sol`: batch Merkle roots, role-gated anchors, revocation
 - `MarketplaceEscrow.sol`: funded/released/refunded/disputed/resolved state machine
 - `MerchantRegistry.sol`: KYC attestation hashes and payout addresses

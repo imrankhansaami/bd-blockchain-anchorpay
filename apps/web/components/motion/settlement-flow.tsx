@@ -34,7 +34,17 @@ const steps = [
   },
 ];
 
-export function SettlementFlow() {
+export function SettlementFlow({
+  eyebrow = "Live settlement pipeline",
+  title = "One payment. Four proofs.",
+  description = "Watch a taka move from checkout to a bank batch and an anchored Merkle root — every hop recorded, every balance reconciled.",
+  badge = "Anime.js · animated flow",
+}: {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  badge?: string;
+} = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const packetRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -83,19 +93,14 @@ export function SettlementFlow() {
       <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">
-            <Sparkles className="h-3.5 w-3.5" /> Live settlement pipeline
+            <Sparkles className="h-3.5 w-3.5" /> {eyebrow}
           </p>
-          <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
-            One payment. Four proofs.
-          </h3>
-          <p className="mt-1.5 max-w-lg text-[12px] leading-6 text-white/45">
-            Watch a taka move from checkout to a bank batch and an anchored Merkle root — every
-            hop recorded, every balance reconciled.
-          </p>
+          <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] sm:text-2xl">{title}</h3>
+          <p className="mt-1.5 max-w-lg text-[12px] leading-6 text-white/45">{description}</p>
         </div>
         <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-medium text-emerald-200">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 pulse-dot" />
-          Anime.js · animated flow
+          {badge}
         </span>
       </div>
 
